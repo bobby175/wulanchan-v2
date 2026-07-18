@@ -203,14 +203,17 @@
 
     #messageContent {
         width: calc(100vw - 0.7rem) !important;
-        height: calc(100dvh - 0.7rem) !important;
+        height: auto !important;
+        min-height: 0 !important;
         max-height: calc(100dvh - 0.7rem) !important;
         border-radius: 20px !important;
+        align-content: start;
     }
 
     #typedText {
         overflow: visible !important;
         overflow-wrap: anywhere;
+        min-height: 8.2em !important;
     }
 
     #giftBtn {
