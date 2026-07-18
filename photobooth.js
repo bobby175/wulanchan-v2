@@ -248,6 +248,14 @@
         };
     }
 
+    function syncCameraAspectRatio() {
+        const theme = themes[activeFrame] || themes.birthday;
+        const layout = getStripLayout(theme);
+        const aspectRatio = layout.photoWidth / 650;
+        video.style.aspectRatio = String(aspectRatio);
+        return aspectRatio;
+    }
+
     function getStickerPositions(theme) {
         const layout = getStripLayout(theme);
         const left = layout.photoX + 52;
@@ -1000,6 +1008,7 @@
             video.pause();
             video.srcObject = null;
             video.classList.remove('camera-active');
+            video.style.removeProperty('aspect-ratio');
         }
         modal.classList.remove('camera-open');
         if (cameraTools) cameraTools.hidden = true;
@@ -1044,6 +1053,7 @@
             video.srcObject = cameraStream;
             await video.play();
             cameraStarting = false;
+            syncCameraAspectRatio();
             video.classList.add('camera-active');
             modal.classList.add('camera-open');
             cameraTools.hidden = false;
@@ -1074,17 +1084,32 @@
             return;
         }
 
-        const size = Math.min(video.videoWidth, video.videoHeight);
-        const sourceX = (video.videoWidth - size) / 2;
-        const sourceY = (video.videoHeight - size) / 2;
+        const videoRect = video.getBoundingClientRect();
+        const targetAspect = videoRect.width > 0 && videoRect.height > 0
+            ? videoRect.width / videoRect.height
+            : 1;
+        const sourceAspect = video.videoWidth / video.videoHeight;
+        let sourceWidth = video.videoWidth;
+        let sourceHeight = video.videoHeight;
+        let sourceX = 0;
+        let sourceY = 0;
+
+        if (sourceAspect > targetAspect) {
+            sourceWidth = video.videoHeight * targetAspect;
+            sourceX = (video.videoWidth - sourceWidth) / 2;
+        } else if (sourceAspect < targetAspect) {
+            sourceHeight = video.videoWidth / targetAspect;
+            sourceY = (video.videoHeight - sourceHeight) / 2;
+        }
+
         const snapshot = document.createElement('canvas');
-        snapshot.width = size;
-        snapshot.height = size;
+        snapshot.width = Math.max(1, Math.round(sourceWidth));
+        snapshot.height = Math.max(1, Math.round(sourceHeight));
         const snapshotContext = snapshot.getContext('2d');
 
-        snapshotContext.translate(size, 0);
+        snapshotContext.translate(snapshot.width, 0);
         snapshotContext.scale(-1, 1);
-        snapshotContext.drawImage(video, sourceX, sourceY, size, size, 0, 0, size, size);
+        snapshotContext.drawImage(video, sourceX, sourceY, sourceWidth, sourceHeight, 0, 0, snapshot.width, snapshot.height);
 
         const image = new Image();
         capturePending = true;
@@ -1163,6 +1188,7 @@
     layoutButtons.forEach((button) => {
         button.addEventListener('click', () => {
             activeLayout = button.dataset.layout === 'classic' ? 'classic' : 'grid';
+            if (cameraStream) syncCameraAspectRatio();
             updateOptionStates();
             render();
             setStatus(activeLayout === 'classic'
