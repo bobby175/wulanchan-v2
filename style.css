@@ -1363,6 +1363,7 @@ body {
     position: relative;
     z-index: 0;
     border-radius: 20px 13px 22px 15px / 15px 22px 13px 20px;
+    object-position: 56% 40%;
 }
 
 .name-under-photo {
