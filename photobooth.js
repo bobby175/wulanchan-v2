@@ -11,6 +11,10 @@
     const cameraTools = document.getElementById('photoBoothCameraTools');
     const captureButton = document.getElementById('photoBoothCapture');
     const cancelCameraButton = document.getElementById('photoBoothCancelCamera');
+    const photoBoothCountdown = document.getElementById('photoBoothCountdown');
+    const photoBoothCountdownNumber = document.getElementById('photoBoothCountdownNumber');
+    const photoBoothCountdownLabel = document.getElementById('photoBoothCountdownLabel');
+    const reviewButtons = Array.from(document.querySelectorAll('.photo-booth-remove-photo'));
     const resetButton = document.getElementById('photoBoothReset');
     const saveButton = document.getElementById('photoBoothSave');
     const status = document.getElementById('photoBoothStatus');
@@ -116,6 +120,9 @@
     let cameraStream = null;
     let cameraStarting = false;
     let capturePending = false;
+    let countdownTimer = null;
+    let countdownActive = false;
+    const photoObjectUrls = new WeakMap();
 
     function roundedRectPath(ctx, x, y, width, height, radius) {
         const r = Math.min(radius, width / 2, height / 2);
@@ -832,6 +839,7 @@
         context.clearRect(0, 0, canvas.width, canvas.height);
         drawPhotoStrip(theme);
         drawStickers(theme);
+        updateReviewActions();
     }
 
     function setStatus(message, isError = false) {
@@ -861,6 +869,7 @@
 
     function updatePhotoControls() {
         const nextPose = Math.min(photos.length + 1, SHOT_COUNT);
+        if (!countdownActive) {
         captureButton.textContent = photos.length >= SHOT_COUNT
             ? '✓ 3 pose lengkap'
             : `📸 Jepret ${nextPose}/${SHOT_COUNT}`;
@@ -875,8 +884,98 @@
             sourceButton.textContent = '📸 Ambil 3 Foto Selfie';
         }
 
-        sourceButton.disabled = cameraStarting || capturePending;
-        captureButton.disabled = cameraStarting || capturePending || photos.length >= SHOT_COUNT;
+        } else {
+            captureButton.textContent = 'Siap...';
+        }
+
+        sourceButton.disabled = cameraStarting || capturePending || countdownActive;
+        captureButton.disabled = cameraStarting || capturePending || countdownActive || photos.length >= SHOT_COUNT;
+    }
+
+    function updateReviewActions() {
+        const theme = themes[activeFrame] || themes.birthday;
+        const layout = getStripLayout(theme);
+        const photoHeight = 650;
+        const photoStartY = 190;
+        const photoGap = 44;
+        const buttonX = layout.photoX + layout.photoWidth - (layout.isClassic ? 48 : 56);
+
+        reviewButtons.forEach((button, index) => {
+            const hasPhoto = Boolean(photos[index]) && !cameraStream && !countdownActive;
+            button.hidden = !hasPhoto;
+            button.style.left = `${(buttonX / canvas.width) * 100}%`;
+            button.style.top = `${((photoStartY + index * (photoHeight + photoGap) + 58) / canvas.height) * 100}%`;
+            button.setAttribute('aria-label', `Hapus foto pose ${index + 1}`);
+        });
+    }
+
+    function clearCaptureCountdown() {
+        if (countdownTimer) {
+            window.clearTimeout(countdownTimer);
+            countdownTimer = null;
+        }
+        countdownActive = false;
+        if (photoBoothCountdown) photoBoothCountdown.hidden = true;
+        modal.classList.remove('counting-down');
+    }
+
+    function startCaptureCountdown() {
+        if (countdownActive || capturePending || photos.length >= SHOT_COUNT) return;
+
+        if (!video || video.readyState < 2 || !video.videoWidth || !video.videoHeight) {
+            setStatus('Kameranya belum siap. Tunggu sebentar lalu jepret lagi ya.', true);
+            return;
+        }
+
+        let remaining = 3;
+        countdownActive = true;
+        modal.classList.add('counting-down');
+        if (photoBoothCountdown) photoBoothCountdown.hidden = false;
+        updatePhotoControls();
+        updateReviewActions();
+
+        const tick = () => {
+            if (!countdownActive || !cameraStream) return;
+
+            if (remaining === 0) {
+                clearCaptureCountdown();
+                captureCameraFrame();
+                return;
+            }
+
+            if (photoBoothCountdownNumber) {
+                photoBoothCountdownNumber.textContent = String(remaining);
+                photoBoothCountdownNumber.classList.remove('pop');
+                void photoBoothCountdownNumber.offsetWidth;
+                photoBoothCountdownNumber.classList.add('pop');
+            }
+            if (photoBoothCountdownLabel) {
+                photoBoothCountdownLabel.textContent = remaining === 1
+                    ? 'Senyum... jepret!'
+                    : `Pose ${photos.length + 1}/${SHOT_COUNT}, siap ya!`;
+            }
+            setStatus(`Pose ${photos.length + 1}/${SHOT_COUNT} dijepret dalam ${remaining}...`);
+            remaining -= 1;
+            countdownTimer = window.setTimeout(tick, 1000);
+        };
+
+        tick();
+    }
+
+    function removePhoto(index) {
+        if (capturePending || countdownActive || !photos[index]) return;
+
+        const [removedPhoto] = photos.splice(index, 1);
+        const photoUrl = photoObjectUrls.get(removedPhoto);
+        if (photoUrl) {
+            photoUrls = photoUrls.filter((url) => url !== photoUrl);
+            URL.revokeObjectURL(photoUrl);
+            photoObjectUrls.delete(removedPhoto);
+        }
+
+        render();
+        updatePhotoControls();
+        setStatus(`Pose ${index + 1} dihapus. Isi lagi dengan pose baru yang lebih lucu ya!`);
     }
 
     function clearPhotos() {
@@ -892,6 +991,7 @@
     }
 
     function stopCamera() {
+        clearCaptureCountdown();
         if (cameraStream) {
             cameraStream.getTracks().forEach((track) => track.stop());
             cameraStream = null;
@@ -907,6 +1007,7 @@
         captureButton.disabled = false;
         sourceButton.disabled = false;
         updatePhotoControls();
+        updateReviewActions();
     }
 
     async function startCamera() {
@@ -1037,15 +1138,18 @@
     closeButton.addEventListener('click', closeModal);
     window.photoBooth = { open: openModal, close: closeModal };
     sourceButton.addEventListener('click', () => {
-        if (cameraStream) captureCameraFrame();
+        if (cameraStream) startCaptureCountdown();
         else startCamera();
     });
-    captureButton.addEventListener('click', captureCameraFrame);
+    captureButton.addEventListener('click', startCaptureCountdown);
     cancelCameraButton.addEventListener('click', () => {
         stopCamera();
         setStatus('Kamera ditutup. Tekan Ambil Foto kalau mau coba lagi.');
     });
     resetButton.addEventListener('click', resetBooth);
+    reviewButtons.forEach((button) => {
+        button.addEventListener('click', () => removePhoto(Number(button.dataset.photoIndex)));
+    });
 
     layoutButtons.forEach((button) => {
         button.addEventListener('click', () => {
@@ -1089,6 +1193,7 @@
         photoUrls.push(photoUrl);
         const image = new Image();
         image.onload = () => {
+            photoObjectUrls.set(image, photoUrl);
             photos.push(image);
             input.value = '';
             render();
