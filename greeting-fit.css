@@ -45,9 +45,9 @@
 
     #messageContent {
         display: grid !important;
-        grid-template-columns: minmax(90px, 120px) minmax(0, 1fr);
-        grid-template-rows: auto auto auto auto minmax(0, 1fr) auto;
-        gap: 0.32rem 0.65rem;
+        grid-template-columns: minmax(90px, 120px) minmax(0, 1fr) minmax(50px, 68px);
+        grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+        gap: 0.32rem 0.5rem;
         width: 100%;
         height: min(650px, calc(100dvh - 0.9rem)) !important;
         max-height: calc(100dvh - 0.9rem) !important;
@@ -63,13 +63,13 @@
         align-self: center;
         order: initial;
         margin: 0;
-        font-size: clamp(1.45rem, 6.8vw, 2.15rem) !important;
+        font-size: clamp(1.55rem, 7vw, 2.25rem) !important;
         text-align: center;
     }
 
     .profile-container {
         grid-column: 1;
-        grid-row: 2 / span 3;
+        grid-row: 2 / span 2;
         align-self: center;
         order: initial;
         margin: 0;
@@ -86,7 +86,7 @@
         align-self: end;
         order: initial;
         margin: 0;
-        font-size: clamp(0.95rem, 4vw, 1.15rem);
+        font-size: clamp(1.02rem, 4.3vw, 1.22rem);
         text-align: left;
     }
 
@@ -104,8 +104,8 @@
     .birth-age {
         width: 100%;
         padding: 0;
-        font-size: clamp(0.58rem, 2.3vw, 0.72rem) !important;
-        line-height: 1.25;
+        font-size: clamp(0.68rem, 2.7vw, 0.82rem) !important;
+        line-height: 1.32;
         text-align: left;
     }
 
@@ -114,12 +114,12 @@
     }
 
     .gift-gif-container {
-        grid-column: 2;
-        grid-row: 4;
-        align-self: start;
-        justify-self: start;
+        grid-column: 3;
+        grid-row: 2 / span 2;
+        align-self: center;
+        justify-self: end;
         order: initial;
-        width: clamp(58px, 17vw, 74px);
+        width: clamp(52px, 15vw, 64px);
         margin: 0;
         padding: 3px;
         border-width: 1px;
@@ -132,26 +132,25 @@
     }
 
     .gift-gif-container figcaption {
-        padding: 0.18rem 0.1rem 0.08rem;
-        font-size: 0.45rem;
+        display: none;
     }
 
     #typedText {
         grid-column: 1 / -1;
-        grid-row: 5;
+        grid-row: 4;
         align-self: stretch;
         order: initial;
         min-height: 0 !important;
         margin: 0;
         padding: clamp(0.48rem, 1.5dvh, 0.7rem) 0.7rem;
         overflow: visible !important;
-        font-size: clamp(0.69rem, 2.6vw, 0.82rem);
-        line-height: 1.38;
+        font-size: clamp(0.78rem, 3vw, 0.95rem);
+        line-height: 1.45;
     }
 
     #heartWrap {
         grid-column: 1;
-        grid-row: 6;
+        grid-row: 5;
         align-self: center;
         justify-self: center;
         order: initial;
@@ -164,7 +163,7 @@
 
     #messageContent > .btnRow {
         grid-column: 2;
-        grid-row: 6;
+        grid-row: 5;
         align-self: center;
         justify-content: flex-end;
         order: initial;
@@ -177,7 +176,7 @@
         min-width: 0;
         min-height: 38px;
         padding: 0.48rem 0.8rem;
-        font-size: clamp(0.68rem, 2.8vw, 0.82rem);
+        font-size: clamp(0.7rem, 3.1vw, 0.86rem);
     }
 }
 
