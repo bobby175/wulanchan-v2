@@ -894,7 +894,7 @@
     #photoBoothModal.camera-open #photoBoothVideo {
         position: fixed;
         top: calc(max(0.35rem, env(safe-area-inset-top)) + 4.1rem);
-        right: max(0.55rem, env(safe-area-inset-right));
+        right: max(calc(env(safe-area-inset-right) + 0.75rem), clamp(1.15rem, 8vw, 3rem));
         left: auto;
         z-index: 120001;
         width: min(calc(54vw - 0.9rem), 220px);
@@ -906,7 +906,7 @@
     #photoBoothModal.camera-open .photo-booth-camera-tools {
         position: fixed;
         top: calc(max(0.35rem, env(safe-area-inset-top)) + 4.1rem + min(calc(54vw - 0.9rem), 220px) + 0.45rem);
-        right: max(0.55rem, env(safe-area-inset-right));
+        right: max(calc(env(safe-area-inset-right) + 0.75rem), clamp(1.15rem, 8vw, 3rem));
         bottom: auto;
         left: auto;
         z-index: 120002;
