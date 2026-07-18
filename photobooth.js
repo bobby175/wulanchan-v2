@@ -7,6 +7,10 @@
     const sourceButton = document.getElementById('photoBoothSource');
     const input = document.getElementById('photoBoothInput');
     const canvas = document.getElementById('photoBoothCanvas');
+    const previewButton = document.getElementById('photoBoothPreviewButton');
+    const previewZoom = document.getElementById('photoBoothPreviewZoom');
+    const previewZoomImage = document.getElementById('photoBoothPreviewZoomImage');
+    const previewZoomClose = document.getElementById('photoBoothPreviewZoomClose');
     const video = document.getElementById('photoBoothVideo');
     const cameraTools = document.getElementById('photoBoothCameraTools');
     const captureButton = document.getElementById('photoBoothCapture');
@@ -848,6 +852,26 @@
         drawPhotoStrip(theme);
         drawStickers(theme);
         updateReviewActions();
+        if (previewZoom && !previewZoom.hidden && previewZoomImage) {
+            previewZoomImage.src = canvas.toDataURL('image/png');
+        }
+    }
+
+    function openPreviewZoom() {
+        if (!previewZoom || !previewZoomImage) return;
+
+        previewZoomImage.src = canvas.toDataURL('image/png');
+        previewZoom.hidden = false;
+        previewZoom.setAttribute('aria-hidden', 'false');
+        requestAnimationFrame(() => previewZoomClose && previewZoomClose.focus());
+    }
+
+    function closePreviewZoom(returnFocus = true) {
+        if (!previewZoom) return;
+
+        previewZoom.hidden = true;
+        previewZoom.setAttribute('aria-hidden', 'true');
+        if (returnFocus && previewButton) previewButton.focus();
     }
 
     function setStatus(message, isError = false) {
@@ -1151,6 +1175,7 @@
     }
 
     function closeModal() {
+        closePreviewZoom(false);
         stopCamera();
         modal.classList.remove('show');
         modal.setAttribute('aria-hidden', 'true');
@@ -1170,6 +1195,11 @@
 
     trigger.addEventListener('click', openModal);
     closeButton.addEventListener('click', closeModal);
+    previewButton && previewButton.addEventListener('click', openPreviewZoom);
+    previewZoomClose && previewZoomClose.addEventListener('click', () => closePreviewZoom());
+    previewZoom && previewZoom.addEventListener('click', (event) => {
+        if (event.target === previewZoom) closePreviewZoom();
+    });
     window.photoBooth = { open: openModal, close: closeModal };
     sourceButton.addEventListener('click', () => {
         if (cameraStream) startCaptureCountdown();
@@ -1202,6 +1232,10 @@
     });
 
     document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && previewZoom && !previewZoom.hidden) {
+            closePreviewZoom();
+            return;
+        }
         if (event.key === 'Escape' && modal.classList.contains('show')) closeModal();
     });
 
