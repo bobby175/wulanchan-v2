@@ -1030,24 +1030,26 @@
     }
 }
 
-/* Android tablets and landscape phones keep the completed strip visible while the camera uses the control panel. */
-@media (hover: none) and (pointer: coarse) and (min-width: 768px) {
+/* Desktop keeps the finished strip on the left; the live camera uses the controls pane. */
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
     #photoBoothModal.camera-open {
-        --camera-pane-top: calc(max(0.75rem, env(safe-area-inset-top)) + 6.8rem);
-        --camera-pane-width: min(52vw, 620px);
+        --desktop-camera-top: calc((100dvh - min(680px, calc(100dvh - 1.5rem))) / 2 + 6.9rem);
+        --desktop-camera-size: min(52vw, 520px, calc(100dvh - 13.5rem));
+        --desktop-camera-right: calc((100vw - min(940px, calc(100vw - 1.5rem))) / 2 + clamp(1rem, 2.4vw, 1.5rem));
     }
 
-    #photoBoothModal.camera-open .photo-booth-controls {
-        display: none;
+    #photoBoothModal.camera-open .photo-booth-controls > * {
+        opacity: 0;
+        pointer-events: none;
     }
 
     #photoBoothModal.camera-open #photoBoothVideo {
         position: fixed;
-        top: var(--camera-pane-top);
-        right: max(1rem, env(safe-area-inset-right));
+        top: var(--desktop-camera-top);
+        right: var(--desktop-camera-right);
         left: auto;
         z-index: 120001;
-        width: var(--camera-pane-width);
+        width: var(--desktop-camera-size);
         height: auto;
         aspect-ratio: 1;
         transform: scaleX(-1);
@@ -1055,12 +1057,12 @@
 
     #photoBoothModal.camera-open .photo-booth-camera-tools {
         position: fixed;
-        top: calc(var(--camera-pane-top) + var(--camera-pane-width) + 0.65rem);
-        right: max(1rem, env(safe-area-inset-right));
+        top: calc(var(--desktop-camera-top) + var(--desktop-camera-size) + 0.6rem);
+        right: var(--desktop-camera-right);
         bottom: auto;
         left: auto;
         z-index: 120002;
-        width: var(--camera-pane-width);
+        width: var(--desktop-camera-size);
         grid-template-columns: 0.7fr 1.3fr;
     }
 }
