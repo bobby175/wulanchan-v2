@@ -901,6 +901,7 @@
             video.srcObject = null;
             video.classList.remove('camera-active');
         }
+        modal.classList.remove('camera-open');
         if (cameraTools) cameraTools.hidden = true;
         capturePending = false;
         captureButton.disabled = false;
@@ -943,6 +944,7 @@
             await video.play();
             cameraStarting = false;
             video.classList.add('camera-active');
+            modal.classList.add('camera-open');
             cameraTools.hidden = false;
             updatePhotoControls();
             setStatus(`Kamera aktif—siapkan pose ${photos.length + 1}/${SHOT_COUNT}, lalu jepret! ✨`);

@@ -783,7 +783,8 @@
     }
 
     .photo-booth-preview {
-        flex: 0 0 clamp(142px, 43vw, 178px);
+        flex: 0 0 clamp(156px, 46vw, 188px);
+        align-content: start;
         gap: 0.38rem;
         padding: clamp(0.45rem, 1.4dvh, 0.72rem);
         border-right: 1px dashed rgba(200, 187, 255, 0.22);
@@ -791,7 +792,7 @@
     }
 
     .photo-booth-stage {
-        width: min(100%, 164px);
+        width: min(100%, 178px);
     }
 
     #photoBoothCanvas,
@@ -818,7 +819,7 @@
     }
 
     .photo-booth-controls {
-        align-content: center;
+        align-content: start;
         gap: clamp(0.35rem, 1dvh, 0.55rem);
         padding: clamp(0.55rem, 2.5vw, 0.8rem);
     }
@@ -885,16 +886,44 @@
         padding: 0.45rem 0.35rem;
         font-size: clamp(0.62rem, 2.8vw, 0.76rem);
     }
+
+    #photoBoothModal.camera-open .photo-booth-controls {
+        display: none;
+    }
+
+    #photoBoothModal.camera-open #photoBoothVideo {
+        position: fixed;
+        top: calc(max(0.35rem, env(safe-area-inset-top)) + 4.1rem);
+        right: max(0.55rem, env(safe-area-inset-right));
+        left: auto;
+        z-index: 120001;
+        width: min(calc(54vw - 0.9rem), 220px);
+        height: auto;
+        aspect-ratio: 1;
+        transform: scaleX(-1);
+    }
+
+    #photoBoothModal.camera-open .photo-booth-camera-tools {
+        position: fixed;
+        top: calc(max(0.35rem, env(safe-area-inset-top)) + 4.1rem + min(calc(54vw - 0.9rem), 220px) + 0.45rem);
+        right: max(0.55rem, env(safe-area-inset-right));
+        bottom: auto;
+        left: auto;
+        z-index: 120002;
+        width: min(calc(54vw - 0.9rem), 220px);
+        grid-template-columns: 1fr;
+        gap: 0.38rem;
+    }
 }
 
 @media (max-width: 767px) and (max-height: 620px) {
     .photo-booth-preview {
-        flex-basis: clamp(122px, 39vw, 148px);
+        flex-basis: clamp(136px, 42vw, 158px);
         padding: 0.42rem;
     }
 
     .photo-booth-stage {
-        width: min(100%, 128px);
+        width: min(100%, 140px);
     }
 
     .photo-booth-preview-note,
