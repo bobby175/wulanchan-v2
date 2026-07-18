@@ -1049,6 +1049,7 @@
             cameraTools.hidden = false;
             updatePhotoControls();
             setStatus(`Kamera aktif—siapkan pose ${photos.length + 1}/${SHOT_COUNT}, lalu jepret! ✨`);
+            startCaptureCountdown();
         } catch (error) {
             cameraStarting = false;
             stopCamera();
@@ -1093,6 +1094,14 @@
             capturePending = false;
             render();
             updatePhotoControls();
+
+            if (photos.length < SHOT_COUNT) {
+                window.setTimeout(() => {
+                    if (cameraStream && modal.classList.contains('camera-open') && photos.length < SHOT_COUNT) {
+                        startCaptureCountdown();
+                    }
+                }, 700);
+            }
 
             if (photos.length >= SHOT_COUNT) {
                 stopCamera();
