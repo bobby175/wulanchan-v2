@@ -1030,6 +1030,41 @@
     }
 }
 
+/* Android tablets and landscape phones keep the completed strip visible while the camera uses the control panel. */
+@media (hover: none) and (pointer: coarse) and (min-width: 768px) {
+    #photoBoothModal.camera-open {
+        --camera-pane-top: calc(max(0.75rem, env(safe-area-inset-top)) + 6.8rem);
+        --camera-pane-width: min(52vw, 620px);
+    }
+
+    #photoBoothModal.camera-open .photo-booth-controls {
+        display: none;
+    }
+
+    #photoBoothModal.camera-open #photoBoothVideo {
+        position: fixed;
+        top: var(--camera-pane-top);
+        right: max(1rem, env(safe-area-inset-right));
+        left: auto;
+        z-index: 120001;
+        width: var(--camera-pane-width);
+        height: auto;
+        aspect-ratio: 1;
+        transform: scaleX(-1);
+    }
+
+    #photoBoothModal.camera-open .photo-booth-camera-tools {
+        position: fixed;
+        top: calc(var(--camera-pane-top) + var(--camera-pane-width) + 0.65rem);
+        right: max(1rem, env(safe-area-inset-right));
+        bottom: auto;
+        left: auto;
+        z-index: 120002;
+        width: var(--camera-pane-width);
+        grid-template-columns: 0.7fr 1.3fr;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     #photoBoothModal.show,
     #photoBoothBtn.show {
