@@ -1,0 +1,844 @@
+/* Phone-first guardrails, loaded last so every screen shares one mobile system. */
+
+@media (max-width: 767px) {
+    :root {
+        --phone-pad-x: max(0.55rem, env(safe-area-inset-left));
+        --phone-pad-top: max(0.55rem, env(safe-area-inset-top));
+        --phone-pad-bottom: max(0.55rem, env(safe-area-inset-bottom));
+    }
+
+    html {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+
+    body {
+        width: 100%;
+        min-width: 0;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 100svh;
+        overflow: hidden;
+        overscroll-behavior: none;
+    }
+
+    img,
+    canvas,
+    textarea {
+        max-width: 100%;
+    }
+
+    button,
+    a,
+    textarea {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    button,
+    a {
+        touch-action: manipulation;
+    }
+
+    #startScreen,
+    #messageBox,
+    #endScreen,
+    #arcadeContainer,
+    #countdownOverlay,
+    #msgModal,
+    #giftChoiceModal {
+        inset: 0;
+        width: 100%;
+        max-width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        max-height: 100dvh;
+        overflow: hidden !important;
+    }
+
+    /* Opening and countdown */
+    #startScreen {
+        justify-content: center !important;
+        gap: clamp(0.28rem, 1.15dvh, 0.58rem) !important;
+        padding-top: var(--phone-pad-top) !important;
+        padding-right: var(--phone-pad-x) !important;
+        padding-bottom: var(--phone-pad-bottom) !important;
+        padding-left: var(--phone-pad-x) !important;
+    }
+
+    .start-kicker {
+        margin: 0;
+        padding: 0.28rem 0.62rem;
+        font-size: clamp(0.52rem, 2.4vw, 0.66rem);
+        line-height: 1.2;
+        letter-spacing: 0.08em;
+        text-align: center;
+    }
+
+    #startScreen h2 {
+        width: min(100%, 430px);
+        margin: 0;
+        font-size: clamp(1.45rem, 7.8vw, 2.15rem) !important;
+        line-height: 1.02;
+        text-align: center;
+    }
+
+    #birthdayCountdown {
+        width: min(100%, 430px);
+        margin: 0;
+        padding: clamp(0.55rem, 1.6dvh, 0.78rem);
+        border-radius: 18px;
+    }
+
+    .countdown-title {
+        margin-bottom: 0.42rem;
+        font-size: clamp(0.62rem, 2.8vw, 0.78rem);
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    .countdown-display {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(0.24rem, 1.4vw, 0.42rem);
+        width: 100%;
+    }
+
+    .countdown-unit {
+        min-width: 0;
+        padding: clamp(0.32rem, 1dvh, 0.48rem) 0.08rem;
+        border-radius: 12px;
+    }
+
+    .countdown-number {
+        font-size: clamp(1.25rem, 7.5vw, 1.9rem) !important;
+        line-height: 1;
+    }
+
+    .countdown-label {
+        margin-top: 0.16rem;
+        font-size: clamp(0.46rem, 2.1vw, 0.6rem);
+        line-height: 1;
+    }
+
+    #countdownMessage {
+        margin-top: 0.38rem;
+        font-size: clamp(0.52rem, 2.35vw, 0.66rem);
+        line-height: 1.22;
+        text-align: center;
+    }
+
+    .anime-squad {
+        width: min(100%, 430px);
+        margin: 0;
+    }
+
+    .anime-squad-title {
+        width: auto;
+        max-width: 100%;
+        margin: 0 auto 0.32rem;
+        padding: 0.18rem 0.55rem;
+        font-size: clamp(0.5rem, 2.15vw, 0.61rem);
+        line-height: 1.2;
+        letter-spacing: 0.045em;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .anime-squad-list {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(0.28rem, 1.2vw, 0.42rem);
+        width: 100%;
+        padding: 0.05rem 0.18rem 0.22rem;
+        overflow: visible !important;
+        scroll-snap-type: none !important;
+    }
+
+    .anime-chip {
+        width: 100%;
+        min-width: 0 !important;
+        min-height: 42px;
+        gap: 0.38rem;
+        padding: 0.38rem 0.42rem;
+        border-radius: 14px 10px 15px 11px / 11px 15px 10px 14px;
+        transform: none !important;
+    }
+
+    .anime-chip:last-child {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 0.2rem);
+    }
+
+    .anime-symbol {
+        width: 28px;
+        border-radius: 9px;
+        font-size: 0.78rem;
+    }
+
+    .anime-chip strong {
+        font-size: clamp(0.56rem, 2.55vw, 0.68rem);
+    }
+
+    .anime-chip small {
+        font-size: clamp(0.44rem, 1.95vw, 0.54rem);
+    }
+
+    #openBtn {
+        min-width: min(64vw, 230px);
+        min-height: 44px;
+        margin: 0;
+        padding: 0.62rem 1.1rem;
+        font-size: clamp(0.8rem, 3.6vw, 0.96rem);
+    }
+
+    /* Greeting */
+    #messageBox {
+        padding: 0.35rem !important;
+    }
+
+    #messageContent {
+        width: calc(100vw - 0.7rem) !important;
+        height: calc(100dvh - 0.7rem) !important;
+        max-height: calc(100dvh - 0.7rem) !important;
+        border-radius: 20px !important;
+    }
+
+    #typedText {
+        overflow: visible !important;
+        overflow-wrap: anywhere;
+    }
+
+    #giftBtn {
+        min-height: 42px;
+    }
+
+    /* Ending and dialogs */
+    #endScreen {
+        padding: 0.35rem !important;
+    }
+
+    #endInner {
+        width: calc(100vw - 0.7rem) !important;
+        max-height: calc(100dvh - 0.7rem) !important;
+    }
+
+    #endInner > .btnRow .btn {
+        min-height: 40px;
+        touch-action: manipulation;
+    }
+
+    #msgModal,
+    #giftChoiceModal {
+        align-items: center !important;
+        justify-content: center !important;
+        padding-top: var(--phone-pad-top) !important;
+        padding-right: var(--phone-pad-x) !important;
+        padding-bottom: var(--phone-pad-bottom) !important;
+        padding-left: var(--phone-pad-x) !important;
+    }
+
+    body #msgModal .modal-content,
+    .choice-content {
+        width: min(100%, 420px) !important;
+        max-width: 420px !important;
+        max-height: calc(100dvh - var(--phone-pad-top) - var(--phone-pad-bottom)) !important;
+        padding: clamp(0.85rem, 4vw, 1.2rem) !important;
+        overflow: hidden !important;
+        border-radius: 20px !important;
+    }
+
+    .modal-content h3,
+    .choice-content h3 {
+        margin: 0 0 0.65rem;
+        font-size: clamp(1.15rem, 5.5vw, 1.45rem);
+        line-height: 1.15;
+    }
+
+    .choice-content > p {
+        margin: 0 0 0.8rem;
+        font-size: clamp(0.76rem, 3.5vw, 0.9rem);
+    }
+
+    #userMessageInput {
+        width: 100%;
+        height: min(30dvh, 165px);
+        min-height: 110px;
+        margin-bottom: 0.75rem;
+        padding: 0.75rem;
+        font-size: 16px;
+        line-height: 1.4;
+    }
+
+    .modal-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+        width: 100%;
+    }
+
+    .modal-actions .modal-btn {
+        width: 100%;
+        min-height: 44px;
+        padding: 0.58rem 0.6rem;
+    }
+
+    .choice-actions {
+        gap: 0.65rem;
+    }
+
+    .choice-btn {
+        min-height: 58px;
+        padding: 0.72rem !important;
+        font-size: clamp(0.78rem, 3.6vw, 0.94rem);
+    }
+
+    .btn-subtext {
+        font-size: clamp(0.6rem, 2.7vw, 0.72rem);
+    }
+
+    #btnCloseChoice {
+        min-height: 40px;
+        margin-top: 0.7rem;
+    }
+
+    #toast {
+        right: 0.75rem;
+        bottom: max(0.8rem, env(safe-area-inset-bottom));
+        left: 0.75rem;
+        width: auto;
+        min-width: 0;
+        padding: 0.75rem 1rem;
+        font-size: 0.82rem;
+        line-height: 1.25;
+        transform: none;
+    }
+
+    .countdown-cute {
+        margin-bottom: 1rem;
+        font-size: clamp(1rem, 5vw, 1.4rem);
+        letter-spacing: 0.08em;
+    }
+
+    #countdownNumber {
+        font-size: clamp(5rem, 32vw, 8rem);
+    }
+
+    /* Mini-game */
+    #arcadeContainer {
+        overflow: hidden !important;
+    }
+
+    .exit-game-btn {
+        top: var(--phone-pad-top) !important;
+        right: var(--phone-pad-x) !important;
+        min-height: 36px;
+        padding: 0.4rem 0.68rem;
+        font-size: clamp(0.62rem, 2.8vw, 0.74rem);
+    }
+
+    .screen-game {
+        width: 100%;
+        height: 100dvh;
+        min-height: 0;
+        max-height: 100dvh;
+        justify-content: center !important;
+        padding-top: max(3.35rem, env(safe-area-inset-top)) !important;
+        padding-right: var(--phone-pad-x) !important;
+        padding-bottom: var(--phone-pad-bottom) !important;
+        padding-left: var(--phone-pad-x) !important;
+        overflow: hidden !important;
+    }
+
+    .game-badge {
+        min-height: 24px;
+        margin-bottom: 0.3rem;
+        padding: 0.25rem 0.62rem;
+        font-size: clamp(0.52rem, 2.3vw, 0.64rem);
+    }
+
+    .game-title {
+        margin: 0;
+        font-size: clamp(1.75rem, 9.5vw, 2.55rem) !important;
+        line-height: 0.96;
+    }
+
+    .mascot-stage {
+        width: 120px;
+        height: 88px;
+        margin: 0.15rem auto 0.25rem;
+        transform: scale(0.82);
+    }
+
+    .game-desc {
+        max-width: 94vw;
+        margin: 0 auto 0.52rem;
+        font-size: clamp(0.68rem, 3vw, 0.82rem);
+        line-height: 1.32;
+    }
+
+    .game-rules {
+        gap: 0.36rem;
+        width: min(94vw, 390px);
+        margin: 0 auto 0.55rem;
+    }
+
+    .game-rule {
+        gap: 0;
+        padding: 0.4rem 0.18rem;
+        border-radius: 13px;
+    }
+
+    .game-rule span {
+        font-size: clamp(1.1rem, 5.2vw, 1.45rem);
+    }
+
+    .game-rule strong {
+        font-size: clamp(0.68rem, 3vw, 0.82rem);
+    }
+
+    .game-rule small {
+        font-size: clamp(0.48rem, 2.15vw, 0.58rem);
+    }
+
+    #s-intro > .btn-cute {
+        min-height: 42px;
+        margin-top: 0;
+        padding: 0.58rem 1.25rem;
+        font-size: clamp(0.72rem, 3.3vw, 0.88rem);
+    }
+
+    .game-topbar {
+        gap: 0.38rem;
+        width: min(94vw, 390px);
+        margin-bottom: 0.3rem;
+    }
+
+    .score-bubble,
+    .streak-bubble {
+        min-height: 38px;
+        padding: 0.5rem 0.65rem;
+        font-size: clamp(0.68rem, 3vw, 0.84rem);
+    }
+
+    .game-feedback {
+        min-height: 24px;
+        margin-bottom: 0.3rem;
+        padding: 0.2rem 0.6rem;
+        font-size: clamp(0.65rem, 2.8vw, 0.78rem);
+    }
+
+    .game-grid {
+        gap: clamp(0.35rem, 1.8vw, 0.55rem);
+        width: min(78vw, 39dvh, 310px) !important;
+        height: min(78vw, 39dvh, 310px) !important;
+        padding: 0.48rem;
+        border-radius: 24px;
+    }
+
+    .hole {
+        border-width: 1px;
+        border-radius: 24% 24% 40% 40%;
+    }
+
+    .character {
+        font-size: clamp(1.9rem, 11vw, 3.25rem);
+    }
+
+    .game-hint {
+        max-width: 92vw;
+        margin: 0.42rem auto 0;
+        font-size: clamp(0.56rem, 2.4vw, 0.68rem);
+        line-height: 1.25;
+    }
+
+    .winner-mascot {
+        margin-bottom: 0.12rem;
+        font-size: clamp(3rem, 15vw, 4.6rem);
+    }
+
+    #s-choose .game-desc {
+        margin-bottom: 0.7rem;
+    }
+
+    .box-container {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(0.35rem, 1.8vw, 0.58rem);
+        width: min(94vw, 390px);
+    }
+
+    .mystery-box {
+        width: 100%;
+        min-width: 0;
+        max-width: 78px;
+        justify-self: center;
+        border-radius: 18px;
+        font-size: clamp(2rem, 10vw, 3rem);
+    }
+
+    .mystery-box small {
+        right: 5px;
+        bottom: 5px;
+        width: 17px;
+        font-size: 0.56rem;
+    }
+
+    #capture-area.cute-coupon {
+        width: min(94vw, 360px) !important;
+        max-width: 360px;
+        margin: 0 0 0.52rem;
+        padding: clamp(0.7rem, 3vw, 1rem) !important;
+        border-width: 3px !important;
+        border-radius: 20px;
+        transform: none;
+    }
+
+    .coupon-deco-top {
+        margin-bottom: 0.25rem;
+        font-size: clamp(1.15rem, 5.5vw, 1.55rem);
+    }
+
+    .coupon-title {
+        font-size: clamp(1.2rem, 6vw, 1.65rem) !important;
+        line-height: 1.05;
+    }
+
+    .coupon-subtitle {
+        margin: 0.25rem auto 0.48rem;
+        font-size: clamp(0.62rem, 2.8vw, 0.76rem);
+        line-height: 1.25;
+    }
+
+    .prize-container-decorated,
+    #capture-area .prize-container-decorated {
+        gap: 0.3rem;
+        margin: 0.42rem 0;
+        padding: 0.55rem 0.4rem;
+        border-width: 2px;
+        border-radius: 14px;
+    }
+
+    .deco-icon {
+        font-size: clamp(1.25rem, 6vw, 1.7rem);
+    }
+
+    .prize-text-styled,
+    #capture-area #prize-text {
+        font-size: clamp(0.9rem, 4.5vw, 1.2rem) !important;
+        line-height: 1.15;
+    }
+
+    .coupon-footer small {
+        margin-bottom: 0.3rem;
+        padding: 0.32rem 0.55rem;
+        font-size: clamp(0.5rem, 2.2vw, 0.62rem);
+        line-height: 1.2;
+    }
+
+    .coupon-deco-bottom {
+        font-size: clamp(0.8rem, 3.6vw, 1rem);
+    }
+
+    #s-result > .btn-cute {
+        min-height: 40px;
+        margin-top: 0.22rem;
+        padding: 0.5rem 1rem;
+        font-size: clamp(0.65rem, 3vw, 0.8rem);
+    }
+
+    .game-replay-btn {
+        min-height: 36px;
+        margin-top: 0.28rem;
+        padding: 0.4rem 0.7rem;
+        font-size: clamp(0.6rem, 2.6vw, 0.72rem);
+    }
+
+    #signatureGlobal {
+        display: none !important;
+    }
+}
+
+@media (max-width: 767px) and (max-height: 620px) {
+    #startScreen {
+        gap: 0.2rem !important;
+    }
+
+    .start-kicker {
+        display: none;
+    }
+
+    #startScreen h2 {
+        font-size: clamp(1.2rem, 6.5vw, 1.65rem) !important;
+    }
+
+    #birthdayCountdown {
+        padding: 0.42rem;
+    }
+
+    .countdown-title {
+        margin-bottom: 0.28rem;
+    }
+
+    .countdown-unit {
+        padding-top: 0.25rem;
+        padding-bottom: 0.25rem;
+    }
+
+    .anime-squad-title {
+        margin-bottom: 0.2rem;
+    }
+
+    .anime-squad-list {
+        gap: 0.22rem 0.3rem;
+    }
+
+    .anime-chip {
+        min-height: 36px;
+        padding-top: 0.25rem;
+        padding-bottom: 0.25rem;
+    }
+
+    .anime-chip small {
+        display: none;
+    }
+
+    #openBtn {
+        min-height: 40px;
+        padding-top: 0.48rem;
+        padding-bottom: 0.48rem;
+    }
+
+    .mascot-stage {
+        display: none;
+    }
+
+    .game-desc {
+        margin-bottom: 0.35rem;
+    }
+
+    .game-rules {
+        margin-bottom: 0.38rem;
+    }
+
+    #capture-area.cute-coupon {
+        margin-bottom: 0.3rem;
+        padding: 0.58rem !important;
+    }
+}
+
+@media (max-width: 900px) and (max-height: 500px) and (orientation: landscape) {
+    #startScreen {
+        display: grid !important;
+        grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+        grid-template-rows: auto auto 1fr auto;
+        gap: 0.25rem 0.75rem !important;
+        padding: max(0.35rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(0.35rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)) !important;
+        overflow: hidden !important;
+    }
+
+    .start-kicker {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: center;
+        font-size: 0.5rem;
+    }
+
+    #startScreen h2 {
+        grid-column: 1;
+        grid-row: 2;
+        align-self: center;
+        font-size: clamp(1.2rem, 4.5vw, 1.8rem) !important;
+    }
+
+    #birthdayCountdown {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        align-self: center;
+        width: 100%;
+        padding: 0.45rem;
+    }
+
+    .anime-squad {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        align-self: center;
+        width: 100%;
+        max-width: 820px;
+    }
+
+    .anime-squad-list {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.3rem;
+        overflow: visible !important;
+    }
+
+    .anime-chip,
+    .anime-chip:last-child {
+        grid-column: auto;
+        width: 100%;
+        min-height: 38px;
+        padding: 0.25rem 0.32rem;
+        transform: none !important;
+    }
+
+    .anime-symbol {
+        width: 25px;
+    }
+
+    .anime-chip small {
+        display: none;
+    }
+
+    #openBtn {
+        grid-column: 1 / -1;
+        grid-row: 4;
+        justify-self: center;
+        min-height: 38px;
+        padding: 0.42rem 1rem;
+    }
+
+    #messageBox,
+    #endScreen {
+        padding: 0.3rem !important;
+        overflow: hidden !important;
+    }
+
+    #messageContent,
+    #endInner {
+        max-height: calc(100dvh - 0.6rem) !important;
+    }
+
+    .modal-content,
+    .choice-content {
+        max-height: calc(100dvh - 0.7rem) !important;
+        padding: 0.65rem !important;
+    }
+
+    #userMessageInput {
+        height: 34dvh;
+        min-height: 80px;
+    }
+
+    .screen-game {
+        justify-content: center !important;
+        padding: max(0.45rem, env(safe-area-inset-top)) max(3.4rem, env(safe-area-inset-right)) max(0.35rem, env(safe-area-inset-bottom)) max(3.4rem, env(safe-area-inset-left)) !important;
+        overflow: hidden !important;
+    }
+
+    .exit-game-btn {
+        top: max(0.35rem, env(safe-area-inset-top)) !important;
+        right: max(0.5rem, env(safe-area-inset-right)) !important;
+    }
+
+    .mascot-stage {
+        display: none;
+    }
+
+    .game-badge {
+        min-height: 21px;
+        margin-bottom: 0.15rem;
+        padding: 0.18rem 0.5rem;
+    }
+
+    .game-title {
+        font-size: clamp(1.45rem, 5.5vw, 2.1rem) !important;
+    }
+
+    .game-desc {
+        margin-bottom: 0.3rem;
+        font-size: 0.65rem;
+        line-height: 1.2;
+    }
+
+    .game-rules {
+        width: min(65vw, 390px);
+        margin-bottom: 0.3rem;
+    }
+
+    .game-rule {
+        padding: 0.25rem 0.15rem;
+    }
+
+    .game-rule span {
+        font-size: 1rem;
+    }
+
+    .game-grid {
+        width: min(58dvh, 230px) !important;
+        height: min(58dvh, 230px) !important;
+    }
+
+    .game-topbar {
+        min-height: 32px;
+        margin-bottom: 0.15rem;
+    }
+
+    .score-bubble,
+    .streak-bubble {
+        min-height: 32px;
+        padding: 0.35rem 0.55rem;
+    }
+
+    .game-feedback {
+        min-height: 20px;
+        margin-bottom: 0.15rem;
+    }
+
+    .game-hint {
+        margin-top: 0.2rem;
+    }
+
+    .winner-mascot {
+        font-size: 2.8rem;
+    }
+
+    .mystery-box {
+        max-width: 62px;
+    }
+
+    #capture-area.cute-coupon {
+        width: min(58vw, 380px) !important;
+        margin-bottom: 0.2rem;
+        padding: 0.5rem !important;
+    }
+
+    .coupon-deco-top,
+    .coupon-deco-bottom {
+        display: none;
+    }
+
+    .coupon-subtitle {
+        margin-bottom: 0.25rem;
+    }
+
+    .prize-container-decorated,
+    #capture-area .prize-container-decorated {
+        margin: 0.25rem 0;
+        padding: 0.35rem;
+    }
+
+    #s-result > .btn-cute,
+    .game-replay-btn {
+        min-height: 32px;
+        margin-top: 0.12rem;
+        padding-top: 0.28rem;
+        padding-bottom: 0.28rem;
+    }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .anime-chip:hover,
+    .anime-chip:nth-child(even):hover,
+    .btn:hover,
+    .modal-btn:hover,
+    .btn-cute:hover,
+    .mystery-box:hover {
+        transform: none;
+    }
+}
