@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const BIRTH_MONTH = 0; 
     const BIRTH_DATE = 1;
     // Tetap bisa dibuka kapan saja untuk preview. Ubah ke true bila ingin dikunci.
-    const LOCK_UNTIL_BIRTHDAY = false;
+    const LOCK_UNTIL_BIRTHDAY = true;
     
 
     function updateBirthdayCountdown() {
