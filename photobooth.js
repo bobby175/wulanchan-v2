@@ -95,6 +95,50 @@
             symbol: '桜',
             motif: 'sakura',
             panelSide: 'left'
+        },
+        neon: {
+            colors: ['#72f6ff', '#8f75ff', '#ff69c9'],
+            ink: '#171b4b',
+            label: 'NEON POP',
+            symbol: '✦',
+            motif: 'neon',
+            panelSide: 'right',
+            character: 'gojo',
+            panelScale: 1.2
+        },
+        galaxy: {
+            colors: ['#17163f', '#5943a4', '#e982c9'],
+            ink: '#fff8ed',
+            label: 'GALAXY NIGHT',
+            symbol: '★',
+            motif: 'galaxy',
+            panelSide: 'left',
+            character: 'muichiro',
+            panelScale: 1.4
+        },
+        candy: {
+            colors: ['#ffd1e7', '#ffe59c', '#ff9fc8'],
+            ink: '#673b63',
+            label: 'CANDY PARTY',
+            symbol: '♡',
+            motif: 'candy',
+            panelSide: 'right'
+        },
+        comic: {
+            colors: ['#ffe36d', '#ff8f8f', '#44336d'],
+            ink: '#36264f',
+            label: 'COMIC HERO',
+            symbol: 'BOOM',
+            motif: 'comic',
+            panelSide: 'left'
+        },
+        mint: {
+            colors: ['#d9fff4', '#8edbc5', '#4c7181'],
+            ink: '#194753',
+            label: 'MINTY DREAM',
+            symbol: '✿',
+            motif: 'mint',
+            panelSide: 'right'
         }
     };
 
@@ -537,6 +581,64 @@
                     context.fill();
                 }
                 context.restore();
+            }
+        } else if (theme.motif === 'neon') {
+            context.lineWidth = 12;
+            context.shadowBlur = 18;
+            for (let index = 0; index < 18; index += 1) {
+                const x = index % 2 === 0 ? 34 : canvas.width - 34;
+                const y = 205 + index * 122;
+                const direction = x < canvas.width / 2 ? 1 : -1;
+                context.strokeStyle = theme.colors[index % theme.colors.length];
+                context.shadowColor = context.strokeStyle;
+                context.beginPath();
+                context.moveTo(x, y);
+                context.lineTo(x + direction * 72, y - 30);
+                context.lineTo(x + direction * 34, y + 48);
+                context.stroke();
+            }
+            context.shadowBlur = 0;
+        } else if (theme.motif === 'galaxy') {
+            for (let index = 0; index < 30; index += 1) {
+                const x = index % 2 === 0 ? 32 + (index % 4) * 9 : canvas.width - 32 - (index % 4) * 9;
+                const y = 185 + index * 76;
+                drawFrameSparkle(x, y, 7 + (index % 3) * 3, theme.colors[index % theme.colors.length]);
+            }
+        } else if (theme.motif === 'candy') {
+            for (let index = 0; index < 18; index += 1) {
+                const x = index % 2 === 0 ? 35 : canvas.width - 35;
+                const y = 210 + index * 120;
+                context.fillStyle = theme.colors[index % theme.colors.length];
+                context.beginPath();
+                context.arc(x, y, 20 + (index % 3) * 7, 0, Math.PI * 2);
+                context.fill();
+                context.strokeStyle = '#fff8ed';
+                context.lineWidth = 7;
+                context.beginPath();
+                context.moveTo(x, y + 22);
+                context.lineTo(x + (index % 2 === 0 ? 16 : -16), y + 78);
+                context.stroke();
+            }
+        } else if (theme.motif === 'comic') {
+            context.strokeStyle = 'rgba(255, 248, 237, 0.88)';
+            context.lineWidth = 10;
+            for (let index = 0; index < 16; index += 1) {
+                const y = 220 + index * 135;
+                context.beginPath();
+                context.moveTo(20, y);
+                context.lineTo(165 + (index % 3) * 35, y - 36);
+                context.moveTo(canvas.width - 20, y + 50);
+                context.lineTo(canvas.width - 165 - (index % 3) * 35, y + 14);
+                context.stroke();
+            }
+        } else if (theme.motif === 'mint') {
+            for (let index = 0; index < 26; index += 1) {
+                const x = index % 2 === 0 ? 28 : canvas.width - 28;
+                const y = 190 + index * 100;
+                context.fillStyle = theme.colors[index % theme.colors.length];
+                context.fillRect(x - 12, y - 12, 24, 24);
+                context.fillStyle = 'rgba(255, 255, 255, 0.82)';
+                context.fillRect(x - 4, y - 4, 8, 8);
             }
         }
 
