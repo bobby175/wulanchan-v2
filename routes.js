@@ -2,14 +2,28 @@
     'use strict';
 
     const ROUTES = new Set(['index', 'ucapan', 'photobooth', 'hadiah', 'game', 'pesan']);
+    const isFileProtocol = window.location.protocol === 'file:';
 
     function getRoute() {
-        const route = window.location.pathname.replace(/^\/+|\/+$/g, '');
+        const locationPart = isFileProtocol
+            ? window.location.hash.replace(/^#\/?/, '')
+            : window.location.pathname;
+        const route = locationPart.replace(/^\/+|\/+$/g, '');
         return ROUTES.has(route) ? route : 'index';
     }
 
     function setRoute(route, { replace = false } = {}) {
         if (!ROUTES.has(route)) return;
+
+        if (isFileProtocol) {
+            const hash = route === 'index' ? '' : `#${route}`;
+            if (window.location.hash === hash) return;
+            const fileUrl = `${window.location.pathname}${hash}`;
+            window.history[replace ? 'replaceState' : 'pushState']({ route }, '', fileUrl);
+            showRoute();
+            return;
+        }
+
         const url = `/${route}/`;
         if (window.location.pathname === url) return;
         window.history[replace ? 'replaceState' : 'pushState']({ route }, '', url);
@@ -69,5 +83,6 @@
 
         showRoute();
         window.addEventListener('popstate', showRoute);
+        if (isFileProtocol) window.addEventListener('hashchange', showRoute);
     });
 })();
