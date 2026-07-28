@@ -1261,6 +1261,60 @@
     }
 }
 
+/* Camera mode becomes a clean, full-screen view on every device. */
+#photoBoothModal.camera-open .photo-booth-controls {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#photoBoothModal.camera-open .photo-booth-header {
+    visibility: hidden;
+}
+
+#photoBoothModal.camera-open #photoBoothVideo {
+    position: fixed;
+    inset: 0;
+    z-index: 120001;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+#photoBoothModal.camera-open .photo-booth-camera-tools {
+    position: fixed;
+    top: auto;
+    right: auto;
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    left: 50%;
+    z-index: 120002;
+    width: min(calc(100vw - 2rem), 520px);
+    grid-template-columns: 0.75fr 1.25fr;
+    gap: 0.65rem;
+    transform: translateX(-50%);
+}
+
+#photoBoothModal.camera-open .photo-booth-camera-tools button {
+    min-height: 48px;
+    font-size: clamp(0.82rem, 2vw, 1rem);
+}
+
+#photoBoothModal.camera-open .photo-booth-countdown {
+    position: fixed;
+    top: max(1rem, env(safe-area-inset-top));
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    z-index: 120003;
+    width: auto;
+    height: 2.8rem;
+    transform: translateX(-50%);
+}
+
 @media (prefers-reduced-motion: reduce) {
     #photoBoothModal.show,
     #photoBoothBtn.show {
