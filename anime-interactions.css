@@ -73,6 +73,73 @@
     outline-offset: 4px;
 }
 
+.gojo-master-cta {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: min(100%, 360px);
+    margin: 0.7rem auto 0;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid rgba(126, 231, 255, 0.48);
+    border-radius: 14px 11px 15px 10px;
+    background: linear-gradient(110deg, rgba(22, 39, 83, 0.94), rgba(64, 43, 122, 0.9));
+    color: #eaf6ff;
+    text-decoration: none;
+    box-shadow: 0 4px 0 rgba(40, 44, 103, 0.48), 0 10px 20px rgba(3, 8, 28, 0.22);
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.gojo-master-cta > span:first-child {
+    display: grid;
+    flex: 0 0 30px;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #7ee7ff, #b46bff);
+    color: #071126;
+    font-weight: 900;
+}
+
+.gojo-master-cta strong,
+.gojo-master-cta small {
+    display: block;
+}
+
+.gojo-master-cta strong {
+    font-family: 'Fredoka', 'Poppins', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+}
+
+.gojo-master-cta small {
+    margin-top: 0.08rem;
+    color: #b8d9ef;
+    font-size: 0.58rem;
+}
+
+.gojo-master-arrow {
+    margin-left: auto;
+    color: #7ee7ff;
+    font-size: 1.15rem;
+    transition: transform 180ms ease;
+}
+
+.gojo-master-cta:hover {
+    transform: translateY(-3px) rotate(-0.4deg);
+    border-color: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 6px 0 rgba(40, 44, 103, 0.48), 0 16px 28px rgba(3, 8, 28, 0.3);
+}
+
+.gojo-master-cta:hover .gojo-master-arrow {
+    transform: translateX(4px);
+}
+
+.gojo-master-cta:focus-visible {
+    outline: 3px solid var(--anime-yellow);
+    outline-offset: 4px;
+}
+
 /* Chibi blob buttons */
 #openBtn,
 .btn,
