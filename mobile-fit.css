@@ -853,7 +853,7 @@
         background:
             radial-gradient(circle at 9% 18%, rgba(174, 230, 255, 0.2), transparent 18%),
             radial-gradient(circle at 91% 78%, rgba(255, 194, 216, 0.16), transparent 23%),
-            linear-gradient(145deg, rgba(9, 15, 42, 0.985), rgba(25, 34, 79, 0.985));
+            linear-gradient(145deg, rgba(9, 15, 42, 0.84), rgba(25, 34, 79, 0.88));
     }
 
     #messageBox::before,
@@ -916,4 +916,323 @@
         border-radius: 15px;
         pointer-events: none;
     }
+}
+
+/* Mobile keeps the cinematic background visible through every card. */
+body #messageBox {
+    background: rgba(7, 11, 32, 0.18) !important;
+    backdrop-filter: none !important;
+}
+
+body #messageContent,
+body #endInner,
+body .modal-content,
+body .choice-content,
+body .photo-booth-card,
+body .photo-booth-controls,
+body .photo-booth-preview {
+    background: rgba(7, 11, 32, 0.22) !important;
+    backdrop-filter: none !important;
+}
+
+/* One active layer at a time: the gift picker sits above the ending and
+   keeps its controls readable without hiding the cinematic background. */
+body #giftChoiceModal {
+    z-index: 22000 !important;
+    background: rgba(3, 7, 20, 0.58) !important;
+    isolation: isolate;
+}
+
+body #giftChoiceModal .choice-content {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(145deg, rgba(25, 35, 82, 0.9), rgba(9, 15, 42, 0.88)) !important;
+    border-color: rgba(200, 187, 255, 0.48) !important;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42) !important;
+}
+
+body #endInner .typing-line {
+    min-height: 1.4em;
+    margin: 0.12rem 0 !important;
+    line-height: 1.45 !important;
+}
+
+/* Clear greeting surfaces: the GOJO-Master artwork stays bright and crisp,
+   while the content remains readable without visible container outlines. */
+body #gojoMasterBackground .gojo-bg-vignette {
+    background:
+        radial-gradient(circle at 50% 42%, transparent 0 28%, rgba(5, 7, 20, 0.06) 62%, rgba(3, 5, 14, 0.28) 100%),
+        linear-gradient(90deg, rgba(4, 7, 21, 0.28), rgba(4, 7, 21, 0.04) 48%, rgba(4, 7, 21, 0.25)) !important;
+}
+
+body #gojoMasterBackground .gojo-bg-image,
+body #gojoMasterBackground .gojo-bg-video {
+    filter: saturate(1.14) contrast(1.08) brightness(1.16) !important;
+}
+
+body #messageBox {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+body #messageBox::before {
+    background: transparent !important;
+    opacity: 0 !important;
+}
+
+body #messageContent {
+    background: rgba(7, 11, 32, 0.1) !important;
+    border: 0 !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+body #messageContent::before {
+    display: none !important;
+}
+
+body #typedText {
+    background: rgba(7, 11, 32, 0.08) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Pesan rahasia memakai permukaan kaca tipis tanpa kotak gelap atau garis
+   tebal. Ending di belakangnya akan dipulihkan saat modal ditutup. */
+body #msgModal {
+    background: rgba(3, 7, 20, 0.08) !important;
+    backdrop-filter: none !important;
+}
+
+body #msgModal .modal-content {
+    background: rgba(7, 11, 32, 0.13) !important;
+    border: 0 !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+body #msgModal #userMessageInput {
+    background: rgba(7, 11, 32, 0.1) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Ucapan memakai dua frame Gojo: gambar masked menjadi lapisan atas,
+   sementara cahaya pointer membuka lapisan bawah di sekitar kursor. */
+.gojo-greeting-veil {
+    --greet-x: 50%;
+    --greet-y: 50%;
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 700ms ease;
+}
+
+body #gojoMasterBackground[data-state="message"] .gojo-greeting-veil {
+    opacity: 1;
+}
+
+.gojo-greeting-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: saturate(1.12) contrast(1.08) brightness(1.08);
+}
+
+.gojo-greeting-under {
+    z-index: 0;
+    transform: scale(1.025);
+}
+
+.gojo-greeting-fog {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.86;
+    mix-blend-mode: screen;
+    filter: blur(3px) saturate(1.18);
+}
+
+.gojo-greeting-top {
+    transform: scale(1.025);
+    -webkit-mask-image: radial-gradient(circle 230px at var(--greet-x) var(--greet-y), transparent 0, transparent 76px, rgba(0, 0, 0, 0.25) 150px, #000 280px);
+    mask-image: radial-gradient(circle 230px at var(--greet-x) var(--greet-y), transparent 0, transparent 76px, rgba(0, 0, 0, 0.25) 150px, #000 280px);
+    z-index: 3;
+}
+
+.gojo-greeting-veil::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background: radial-gradient(circle 300px at var(--greet-x) var(--greet-y), rgba(126, 231, 255, 0.12), transparent 56%);
+    mix-blend-mode: screen;
+}
+
+.gojo-greeting-cursor {
+    position: fixed;
+    top: var(--greet-y);
+    left: var(--greet-x);
+    z-index: 6;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(126, 231, 255, 0.9);
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(79, 216, 255, 0.8), inset 0 0 14px rgba(126, 231, 255, 0.38), 0 0 42px rgba(91, 108, 255, 0.45);
+    transform: translate(-50%, -50%);
+    transition: width 180ms ease, height 180ms ease, border-color 180ms ease;
+}
+
+.gojo-greeting-cursor::before,
+.gojo-greeting-cursor::after {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    border: 1px solid rgba(126, 231, 255, 0.22);
+    border-radius: 50%;
+    animation: gojoGreetingPulse 2.4s ease-out infinite;
+}
+
+.gojo-greeting-cursor::after {
+    inset: -28px;
+    border-color: rgba(180, 107, 255, 0.16);
+    animation-delay: 0.8s;
+}
+
+.gojo-greeting-cursor span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #eaf6ff;
+    box-shadow: 0 0 12px #7ee7ff, 0 0 28px #4fd8ff;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes gojoGreetingPulse {
+    0% { opacity: 0.7; transform: scale(0.72); }
+    100% { opacity: 0; transform: scale(1.18); }
+}
+
+.gojo-greeting-hud {
+    position: absolute;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: clamp(0.9rem, 2vw, 1.4rem) clamp(1rem, 2vw, 2rem);
+    color: rgba(223, 238, 255, 0.52);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(0.42rem, 0.65vw, 0.62rem);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.gojo-greeting-hud b,
+.gojo-greeting-hud small { color: #7ee7ff; font-weight: 400; }
+.gojo-greeting-hud small { margin-left: 0.5rem; color: #b46bff; }
+.gojo-greeting-hud-top { top: 0; }
+.gojo-greeting-hud-bottom { bottom: 0; }
+
+@media (hover: none) {
+    .gojo-greeting-cursor { display: none; }
+    .gojo-greeting-fog { opacity: 0.3; filter: blur(7px) saturate(1.08); }
+    .gojo-greeting-top {
+        -webkit-mask-image: radial-gradient(circle 210px at 50% 50%, transparent 0, transparent 72px, rgba(0, 0, 0, 0.3) 145px, #000 260px);
+        mask-image: radial-gradient(circle 210px at 50% 50%, transparent 0, transparent 72px, rgba(0, 0, 0, 0.3) 145px, #000 260px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gojo-greeting-fog { display: none; }
+}
+
+/* Modal kirim pesan memakai panel gelap agar fokus tetap pada tulisan,
+   sekaligus masih menyisakan aksen cyan-violet khas GOJO-Master. */
+body #msgModal {
+    background: rgba(2, 5, 18, 0.76) !important;
+    backdrop-filter: blur(16px) saturate(0.82) !important;
+}
+
+body #msgModal .modal-content {
+    background: linear-gradient(145deg, rgba(10, 17, 46, 0.98), rgba(4, 8, 24, 0.99)) !important;
+    border: 1px solid rgba(126, 231, 255, 0.28) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.68), inset 0 0 0 1px rgba(180, 107, 255, 0.08) !important;
+    color: #dfeeff !important;
+}
+
+body #msgModal .modal-content h3 {
+    color: #eaf6ff !important;
+    text-shadow: 0 0 18px rgba(79, 216, 255, 0.42) !important;
+}
+
+body #msgModal #userMessageInput {
+    background: rgba(2, 5, 18, 0.78) !important;
+    border: 1px solid rgba(126, 231, 255, 0.3) !important;
+    color: #f2f7ff !important;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.22) !important;
+}
+
+body #msgModal #userMessageInput::placeholder {
+    color: rgba(223, 238, 255, 0.5) !important;
+}
+
+body #msgModal #userMessageInput:focus {
+    background: rgba(3, 8, 28, 0.92) !important;
+    border-color: #7ee7ff !important;
+    box-shadow: 0 0 0 3px rgba(79, 216, 255, 0.12), inset 0 0 20px rgba(0, 0, 0, 0.24) !important;
+}
+
+body #msgModal #cancelMsgBtn {
+    color: #dfeeff !important;
+    background: rgba(9, 15, 38, 0.9) !important;
+    border: 1px solid rgba(223, 238, 255, 0.28) !important;
+}
+
+body #msgModal #sendMsgBtn {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #254b7e, #6d4cc2) !important;
+    border: 1px solid rgba(126, 231, 255, 0.38) !important;
+    box-shadow: 0 8px 22px rgba(22, 50, 105, 0.45), 0 0 18px rgba(126, 108, 255, 0.2) !important;
+}
+
+/* Tipografi halaman ucapan: lebih bulat untuk judul, lebih bersih untuk isi. */
+body #messageContent {
+    font-family: 'Fredoka', 'Poppins', sans-serif !important;
+}
+
+body #messageContent #title,
+body #messageContent .name-under-photo,
+body #messageContent #toEndingBtn {
+    font-family: 'Fredoka', 'Poppins', sans-serif !important;
+}
+
+body #messageContent #typedText,
+body #messageContent #timeWrapper,
+body #messageContent .birth-date,
+body #messageContent .birth-age,
+body #messageContent .current-date {
+    font-family: 'Space Mono', 'JetBrains Mono', monospace !important;
+}
+
+body #messageContent #toEndingBtn {
+    min-width: 118px;
+    padding: 0.68rem 1.45rem !important;
+    letter-spacing: 0.06em;
+    font-weight: 700;
 }

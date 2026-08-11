@@ -1,4 +1,17 @@
 :root {
+    --ink: #05060c;
+    --ink2: #080a16;
+    --cyan: #4fd8ff;
+    --cyan-hi: #7ee7ff;
+    --indigo: #5b6cff;
+    --violet: #b46bff;
+    --violet-blue: #3a6bff;
+    --white-hot: #eaf6ff;
+    --paper: #dfeeff;
+    --mono: 'Space Mono', monospace;
+    --mono2: 'JetBrains Mono', monospace;
+    --disp: 'Cinzel Decorative', serif;
+    --kanji: 'Shippori Mincho', serif;
     --pink: #ff75e6;
     --pink-light: #ffb7f5;
     --pink-dark: #ff29f5;
@@ -41,6 +54,181 @@ body {
     height: 100vh;
     width: 100vw;
     position: relative;
+    isolation: isolate;
+}
+
+#gojoMasterBackground {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: #070817;
+}
+
+.gojo-bg-media,
+.gojo-bg-image,
+.gojo-bg-video,
+.gojo-bg-vignette,
+.gojo-bg-grid {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.gojo-bg-media {
+    overflow: hidden;
+    background: #060814;
+}
+
+.gojo-bg-image,
+.gojo-bg-video {
+    object-fit: cover;
+    object-position: center;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 700ms ease, transform 1.6s cubic-bezier(0.2, 0.75, 0.25, 1), filter 700ms ease;
+    will-change: opacity, transform;
+}
+
+.gojo-bg-portrait {
+    object-position: center center;
+    opacity: 1;
+    filter: saturate(0.9) contrast(1.05);
+}
+
+.gojo-bg-hero {
+    object-position: center 36%;
+    filter: saturate(1.1) contrast(1.08);
+}
+
+.gojo-bg-video {
+    object-position: center center;
+    background: #080b1c;
+}
+
+#gojoMasterBackground[data-state="waiting"] .gojo-bg-portrait,
+#gojoMasterBackground[data-state="limitless"] #gojoBgEye,
+#gojoMasterBackground[data-state="domain"] #gojoBgDomain,
+#gojoMasterBackground[data-state="domain-complete"] #gojoBgDomain,
+#gojoMasterBackground[data-state="honored"] .gojo-bg-hero,
+#gojoMasterBackground[data-state="gift"] .gojo-bg-hero,
+#gojoMasterBackground[data-state="game"] .gojo-bg-portrait,
+#gojoMasterBackground[data-state="booth"] .gojo-bg-portrait,
+#gojoMasterBackground[data-state="message"] .gojo-bg-hero {
+    opacity: 1;
+    transform: scale(1);
+}
+
+#gojoMasterBackground[data-state="awakening"] #gojoBgEye {
+    opacity: 1;
+    transform: scale(1.01);
+    filter: saturate(1.2) contrast(1.16) brightness(1.04);
+}
+
+#gojoMasterBackground[data-state="domain"] #gojoBgDomain {
+    transform: scale(1.02);
+    filter: saturate(1.18) contrast(1.15) brightness(1.04);
+}
+
+#gojoMasterBackground[data-state="gift"] .gojo-bg-hero {
+    filter: saturate(1.3) contrast(1.12) brightness(1.08);
+}
+
+.gojo-bg-vignette {
+    z-index: 2;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 50% 42%, transparent 0 25%, rgba(5, 7, 20, 0.2) 62%, rgba(3, 5, 14, 0.88) 100%),
+        linear-gradient(90deg, rgba(4, 7, 21, 0.86), rgba(4, 7, 21, 0.2) 48%, rgba(4, 7, 21, 0.72));
+}
+
+.gojo-bg-grid {
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0.26;
+    background-image: linear-gradient(rgba(126, 231, 255, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(126, 231, 255, 0.08) 1px, transparent 1px);
+    background-size: 58px 58px;
+    mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent);
+}
+
+.gojo-bg-status {
+    position: absolute;
+    z-index: 4;
+    right: clamp(1rem, 4vw, 4rem);
+    bottom: clamp(1rem, 4vw, 3.5rem);
+    display: grid;
+    gap: 0.35rem;
+    width: min(42vw, 320px);
+    padding: 0.7rem 0.85rem;
+    border-left: 2px solid rgba(126, 231, 255, 0.7);
+    background: linear-gradient(90deg, rgba(7, 11, 33, 0.72), rgba(7, 11, 33, 0));
+    color: rgba(223, 238, 255, 0.64);
+    font-family: 'JetBrains Mono', 'Space Mono', monospace;
+    font-size: clamp(0.46rem, 0.75vw, 0.62rem);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    pointer-events: none;
+    transition: color 500ms ease, border-color 500ms ease, transform 700ms ease;
+}
+
+.gojo-bg-status strong {
+    color: #7ee7ff;
+    font-size: clamp(0.62rem, 1vw, 0.82rem);
+    letter-spacing: 0.1em;
+}
+
+#gojoMasterBackground[data-state="awakening"] .gojo-bg-status,
+#gojoMasterBackground[data-state="domain"] .gojo-bg-status,
+#gojoMasterBackground[data-state="gift"] .gojo-bg-status {
+    color: rgba(255, 220, 247, 0.82);
+    border-color: #b46bff;
+    transform: translateY(-5px);
+}
+
+#gojoMasterBackground[data-state="awakening"] .gojo-bg-status strong,
+#gojoMasterBackground[data-state="domain"] .gojo-bg-status strong,
+#gojoMasterBackground[data-state="gift"] .gojo-bg-status strong {
+    color: #ffb7df;
+}
+
+.gojo-bg-orbit {
+    position: absolute;
+    z-index: 1;
+    width: clamp(180px, 28vw, 420px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(126, 231, 255, 0.18);
+    border-radius: 50%;
+    box-shadow: 0 0 45px rgba(79, 216, 255, 0.12), inset 0 0 35px rgba(180, 107, 255, 0.08);
+    animation: gojoOrbit 16s linear infinite;
+}
+
+.gojo-bg-orbit-one { top: 12%; right: 8%; }
+.gojo-bg-orbit-two { bottom: -18%; left: 8%; width: clamp(150px, 22vw, 320px); animation-direction: reverse; animation-duration: 22s; }
+
+@keyframes gojoOrbit {
+    from { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.06); }
+    to { transform: rotate(360deg) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gojo-bg-orbit { animation: none; }
+}
+
+@media (max-width: 768px) {
+    .gojo-bg-orbit-one { top: 9%; right: -22%; }
+    .gojo-bg-orbit-two { bottom: -12%; left: -24%; }
+    .gojo-bg-status {
+        right: 0.8rem;
+        bottom: max(0.8rem, env(safe-area-inset-bottom));
+        width: min(68vw, 250px);
+        padding: 0.52rem 0.62rem;
+        font-size: 0.42rem;
+    }
+    .gojo-bg-status strong { font-size: 0.58rem; }
+    .gojo-bg-grid { background-size: 38px 38px; opacity: 0.18; }
 }
 
 
@@ -49,13 +237,13 @@ body {
 #startScreen{
     background: linear-gradient(
         270deg,
-        #ff4d4d,
-        #ff9f4d,
-        #ffee4d,
-        #4dff88,
-        #4dd2ff,
-        #8f4dff,
-        #ff4dd2
+        rgba(255, 77, 77, 0.48),
+        rgba(255, 159, 77, 0.48),
+        rgba(255, 238, 77, 0.42),
+        rgba(77, 255, 136, 0.42),
+        rgba(77, 210, 255, 0.42),
+        rgba(143, 77, 255, 0.48),
+        rgba(255, 77, 210, 0.48)
     );
     background-size: 1400% 1400%;
     animation: rainbowBG 18s ease-in-out infinite;
@@ -67,7 +255,125 @@ body {
     100%{background-position:0% 50%}
 }
 
+/* ---------- GOJO MASTER CINEMATIC FILM GRAIN ---------- */
+.grain {
+    position: fixed;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+    z-index: 999;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain 8s steps(10) infinite;
+}
+@keyframes grain {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-5%, -6%); }
+    40% { transform: translate(4%, -4%); }
+    60% { transform: translate(-4%, 6%); }
+    80% { transform: translate(6%, 3%); }
+}
 
+/* ---------- SIX EYES CUSTOM CURSOR ---------- */
+.cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10001;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: screen;
+    will-change: transform;
+    transition: opacity 0.3s ease;
+}
+.cursor__ring {
+    width: 26px;
+    height: 26px;
+    border: 1.4px solid var(--cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(79, 216, 255, 0.6), inset 0 0 8px rgba(79, 216, 255, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: width 0.22s, height 0.22s, border-color 0.22s;
+}
+.cursor__iris {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cyan-hi);
+    box-shadow: 0 0 8px var(--cyan-hi);
+}
+.cursor.hot .cursor__ring {
+    width: 40px;
+    height: 40px;
+    border-color: var(--violet);
+    box-shadow: 0 0 16px rgba(180, 107, 255, 0.7), inset 0 0 10px rgba(180, 107, 255, 0.4);
+}
+@media (hover: none) {
+    .cursor { display: none; }
+}
+
+/* ---------- SORCERER TELEMETRY HUD ---------- */
+.hud {
+    position: fixed;
+    z-index: 990;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    font-family: var(--mono2);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(223, 238, 255, 0.5);
+}
+.hud--top {
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 24px;
+}
+.hud--bottom {
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 24px;
+}
+.hud b { color: var(--cyan); font-weight: 400; }
+.hud .vi { color: var(--violet); }
+.hud .bl { color: var(--cyan-hi); }
+
+/* ---------- VERTICAL KANJI ACCENTS ---------- */
+.hero__kanji {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 950;
+    font-family: var(--kanji);
+    font-weight: 800;
+    writing-mode: vertical-rl;
+    font-size: clamp(20px, 2.5vw, 38px);
+    letter-spacing: 0.16em;
+    opacity: 0.75;
+    pointer-events: none;
+    user-select: none;
+}
+.hero__kanji--l {
+    left: clamp(12px, 2vw, 28px);
+    color: var(--cyan);
+    text-shadow: 0 0 20px rgba(79, 216, 255, 0.45), 0 0 40px rgba(79, 216, 255, 0.2);
+}
+.hero__kanji--r {
+    right: clamp(12px, 2vw, 28px);
+    color: var(--violet);
+    text-shadow: 0 0 20px rgba(180, 107, 255, 0.45), 0 0 40px rgba(180, 107, 255, 0.2);
+}
+@media (max-width: 640px) {
+    .hero__kanji { opacity: 0.35; font-size: 16px; }
+}
+
+/* ---------- START SCREEN & GOJO HERO TITLE ---------- */
 #startScreen {
     position: fixed;
     inset: 0;
@@ -79,40 +385,106 @@ body {
     z-index: 1000;
     overflow: hidden;
     padding: 1rem;
+    background: radial-gradient(circle at center, rgba(8, 12, 30, 0.45) 0%, rgba(5, 6, 12, 0.85) 100%);
 }
 
 #startScreen.hidden {
     display: none;
 }
 
-#startScreen h2 {
-    font-size: clamp(1.5rem, 5vw, 2.2rem);
-    color: #fff;
-    text-shadow: 0 0 10px #ff00f7;
+.start-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background: rgba(7, 12, 28, 0.7);
+    border: 1px solid rgba(79, 216, 255, 0.35);
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+    font-family: var(--mono2);
+    font-size: clamp(9px, 1.8vw, 11px);
+    letter-spacing: 0.24em;
+    color: var(--paper);
+    text-transform: uppercase;
     margin-bottom: 0.8rem;
-    animation: floatUp 2s infinite;
-    line-height: 1.2;
-    max-width: 90%;
+    box-shadow: 0 0 16px rgba(79, 216, 255, 0.15);
+}
+.gojo-badge {
+    color: var(--cyan);
+    font-weight: 700;
 }
 
+.gojo-hero-title {
+    margin-bottom: 1rem !important;
+    text-align: center;
+}
+.gojo-hero-title .soft {
+    display: block;
+    font-family: var(--disp);
+    font-size: clamp(14px, 2.8vw, 32px);
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(223, 238, 255, 0.8);
+    letter-spacing: 0.25em;
+    padding-left: 0.25em;
+}
+.gojo-hero-title .fill {
+    display: block;
+    font-family: var(--disp);
+    font-size: clamp(38px, 8vw, 96px);
+    line-height: 0.95;
+    letter-spacing: 0.05em;
+    color: var(--paper);
+    text-shadow: 0 6px 34px rgba(0,0,0,.8), 0 0 60px rgba(91,108,255,.3);
+}
+.gojo-hero-title .fill em {
+    font-style: normal;
+    background: linear-gradient(178deg, var(--cyan-hi) 5%, var(--indigo) 55%, var(--violet) 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 3px 16px rgba(91,108,255,.6));
+    animation: emPulse 8s infinite;
+}
+@keyframes emPulse {
+    0%, 88%, 100% { filter: drop-shadow(0 3px 16px rgba(91,108,255,.5)); }
+    89% { filter: drop-shadow(-3px 0 8px rgba(79,216,255,.9)) drop-shadow(3px 0 8px rgba(180,107,255,.9)) brightness(1.4); }
+    90% { filter: drop-shadow(0 3px 16px rgba(91,108,255,.5)); }
+    92% { filter: drop-shadow(-4px 0 10px rgba(79,216,255,1)) drop-shadow(4px 0 10px rgba(180,107,255,1)) brightness(1.55); }
+    93.5% { filter: drop-shadow(0 3px 16px rgba(91,108,255,.5)); }
+}
 
-#birthdayCountdown {
-    margin: 1.5rem 0;
-    padding: 1rem 1.5rem;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border-radius: 20px;
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 0 30px rgba(255, 75, 209, 0.4);
-    min-width: 300px;
+/* ---------- SORCERER HUD COUNTDOWN CARD ---------- */
+.gojo-hud-card {
+    margin: 1rem 0 !important;
+    padding: 1rem 1.6rem !important;
+    background: rgba(6, 9, 22, 0.68) !important;
+    backdrop-filter: blur(16px) !important;
+    border-radius: 20px !important;
+    border: 1px solid rgba(79, 216, 255, 0.3) !important;
+    box-shadow: 0 0 40px rgba(79, 216, 255, 0.15), inset 0 0 20px rgba(91, 108, 255, 0.1) !important;
+    min-width: 320px;
     max-width: 90%;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+.gojo-hud-card:hover {
+    border-color: rgba(126, 231, 255, 0.6) !important;
+    box-shadow: 0 0 50px rgba(79, 216, 255, 0.25), inset 0 0 30px rgba(180, 107, 255, 0.15) !important;
 }
 
 .countdown-title {
-    font-size: clamp(1rem, 3vw, 1.3rem);
-    color: #ffd6f4;
-    margin-bottom: 0.5rem;
-    text-shadow: 0 0 8px rgba(255, 150, 255, 0.8);
+    font-family: var(--mono2) !important;
+    font-size: clamp(0.75rem, 2vw, 0.95rem) !important;
+    letter-spacing: 0.18em !important;
+    color: var(--cyan-hi) !important;
+    text-transform: uppercase !important;
+    text-shadow: 0 0 10px rgba(79, 216, 255, 0.6) !important;
+    margin-bottom: 0.8rem !important;
+}
+.countdown-title span {
+    font-family: var(--kanji);
+    color: var(--violet);
+    font-weight: 800;
+    margin: 0 4px;
 }
 
 .countdown-display {
@@ -123,36 +495,46 @@ body {
 }
 
 .countdown-unit {
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 15px;
-    padding: 0.5rem 0.8rem;
-    min-width: 70px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(3, 5, 14, 0.7) !important;
+    border: 1px solid rgba(79, 216, 255, 0.25) !important;
+    border-radius: 12px !important;
+    padding: 0.5rem 0.8rem !important;
+    min-width: 70px !important;
+    box-shadow: 0 0 15px rgba(79, 216, 255, 0.08) !important;
+    transition: transform 0.2s, border-color 0.2s;
+}
+.countdown-unit:hover {
+    transform: translateY(-2px);
+    border-color: var(--cyan);
 }
 
 .countdown-number {
-    font-size: clamp(1.5rem, 4vw, 2.2rem);
-    font-weight: bold;
-    color: #ff6bd6;
-    text-shadow: 0 0 10px rgba(255, 107, 214, 0.8);
+    font-family: var(--mono2), monospace !important;
+    font-size: clamp(1.6rem, 4.5vw, 2.6rem) !important;
+    font-weight: 700 !important;
+    background: linear-gradient(180deg, #ffffff 0%, var(--cyan-hi) 50%, var(--indigo) 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    filter: drop-shadow(0 0 12px rgba(79, 216, 255, 0.6)) !important;
     line-height: 1;
 }
 
 .countdown-label {
-    font-size: clamp(0.7rem, 2vw, 0.9rem);
-    color: #ffb3f5;
+    font-family: var(--mono2) !important;
+    font-size: clamp(0.65rem, 1.8vw, 0.8rem) !important;
+    letter-spacing: 0.15em !important;
+    color: rgba(223, 238, 255, 0.6) !important;
+    text-transform: uppercase !important;
     margin-top: 0.2rem;
 }
 
 #countdownMessage {
-    margin-top: 1rem;
-    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
-    color: #ffd6f4;
-    text-shadow: 0 0 6px rgba(255, 150, 255, 0.7);
-    padding: 0.5rem;
-    background: transparent;
-    border: none;
-    box-shadow: none;
+    margin-top: 0.8rem !important;
+    font-family: var(--mono2) !important;
+    font-size: clamp(0.75rem, 2vw, 0.9rem) !important;
+    letter-spacing: 0.12em !important;
+    color: rgba(126, 231, 255, 0.85) !important;
+    text-shadow: 0 0 8px rgba(79, 216, 255, 0.4) !important;
     animation: pulseText 2s infinite;
 }
 
@@ -161,41 +543,37 @@ body {
     50% { opacity: 1; }
 }
 
-#openBtn {
-    padding: clamp(0.6rem, 2.5vw, 1rem) clamp(1.2rem, 5vw, 2rem);
-    font-size: clamp(1.2rem, 4vw, 1.8rem);
-    border-radius: 2rem;
-    border: none;
-    background: var(--pink-dark);
-    color: #fff;
-    cursor: pointer;
-    box-shadow: 0 0 15px #ff00ea;
-    animation: pulse 1.5s infinite;
-    transition: all 0.3s ease;
-    position: relative;
-    z-index: 10;
-    min-height: 3rem;
-    margin-top: 1rem;
+/* ---------- GOJO DOMAIN EXPANSION BUTTON ---------- */
+.gojo-btn-domain {
+    position: relative !important;
+    margin-top: 1rem !important;
+    padding: clamp(0.7rem, 2.5vw, 1rem) clamp(1.8rem, 6vw, 3rem) !important;
+    font-family: var(--mono2), sans-serif !important;
+    font-size: clamp(1rem, 3vw, 1.4rem) !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.15em !important;
+    text-transform: uppercase !important;
+    border-radius: 999px !important;
+    border: 1.5px solid var(--cyan) !important;
+    background: linear-gradient(135deg, rgba(14, 26, 57, 0.92) 0%, rgba(91, 108, 255, 0.85) 50%, rgba(180, 107, 255, 0.88) 100%) !important;
+    color: #fff !important;
+    cursor: pointer !important;
+    box-shadow: 0 0 30px rgba(79, 216, 255, 0.4), inset 0 0 15px rgba(255, 255, 255, 0.3) !important;
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+    overflow: hidden !important;
 }
-
-#openBtn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    animation: none;
-    pointer-events: auto;
-    transform: scale(1);
-    background: #999;
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+.gojo-btn-domain:hover:not(:disabled) {
+    transform: scale(1.06) translateY(-2px) !important;
+    border-color: var(--cyan-hi) !important;
+    box-shadow: 0 0 45px rgba(79, 216, 255, 0.7), 0 0 80px rgba(180, 107, 255, 0.4) !important;
 }
-
-#openBtn:disabled:hover {
-    transform: scale(1);
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
-}
-
-#openBtn:hover:not(:disabled) {
-    transform: scale(1.1);
-    box-shadow: 0 0 25px #ff00ea;
+.gojo-btn-domain:disabled {
+    background: rgba(15, 20, 38, 0.6) !important;
+    border-color: rgba(126, 231, 255, 0.25) !important;
+    color: rgba(223, 238, 255, 0.4) !important;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5) !important;
+    cursor: not-allowed !important;
+    transform: none !important;
 }
 
 @keyframes pulse {
@@ -402,6 +780,17 @@ body {
     z-index: 20;
     pointer-events: none;
     padding: 0.8rem;
+    isolation: isolate;
+}
+
+#messageBox::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(8, 10, 30, 0.5), rgba(8, 10, 30, 0.14));
+    opacity: 1;
 }
 
 #messageContent {
@@ -413,6 +802,7 @@ body {
     font-size: clamp(0.9rem, 3vw, 1.3rem);
     pointer-events: auto;
     position: relative;
+    z-index: 1;
     overflow: visible;
     animation: popIn 0.9s ease-out forwards;
     background: rgba(0, 0, 0, 0.15);
@@ -6146,4 +6536,163 @@ body #countdownNumber {
         border-radius: 16px;
         background: rgba(255,255,255,0.05);
     }
+}
+
+/* Final state overlay: keep the GOJO-Master visual connected to the ending. */
+#endScreen {
+    isolation: isolate;
+    background: linear-gradient(180deg, rgba(5, 8, 26, 0.72), rgba(5, 8, 26, 0.88)) !important;
+}
+
+#endScreen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(5, 8, 26, 0.5), rgba(5, 8, 26, 0.12)), url("Gojo-master/img/gojo_unmasked.png") center / cover no-repeat;
+    opacity: 0.34;
+    mix-blend-mode: screen;
+}
+
+#endInner,
+#signature {
+    position: relative;
+    z-index: 1;
+}
+
+/* Countdown becomes a transparent GOJO-Master loading scene. */
+body.countdown-loading #startScreen {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 260ms ease, visibility 260ms ease;
+}
+
+body.countdown-loading #messageBox,
+body.countdown-loading #endScreen {
+    visibility: hidden;
+    opacity: 0;
+}
+
+body #countdownOverlay {
+    isolation: isolate;
+    background: rgba(3, 7, 20, 0.16) !important;
+    backdrop-filter: none !important;
+}
+
+body #countdownOverlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at center, rgba(79, 216, 255, 0.12), transparent 28%),
+        linear-gradient(rgba(126, 231, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(126, 231, 255, 0.08) 1px, transparent 1px);
+    background-size: auto, 52px 52px, 52px 52px;
+    mask-image: radial-gradient(circle at center, #000 0 35%, transparent 82%);
+}
+
+body #countdownOverlay > * {
+    position: relative;
+    z-index: 1;
+}
+
+.gojo-loading-header {
+    display: grid;
+    gap: 0.35rem;
+    margin-bottom: clamp(1rem, 4vh, 2.5rem);
+    color: rgba(223, 238, 255, 0.72);
+    font-family: 'JetBrains Mono', 'Space Mono', monospace;
+    font-size: clamp(0.55rem, 1.1vw, 0.78rem);
+    letter-spacing: 0.28em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.gojo-loading-header strong {
+    color: #7ee7ff;
+    font-size: clamp(0.75rem, 1.7vw, 1.1rem);
+    text-shadow: 0 0 18px rgba(79, 216, 255, 0.75);
+}
+
+body .countdown-cute {
+    margin-bottom: 0.8rem;
+    color: #b9e9ff;
+    font-family: 'JetBrains Mono', 'Space Mono', monospace;
+    font-size: clamp(0.62rem, 1.1vw, 0.86rem);
+    letter-spacing: 0.18em;
+    text-shadow: 0 0 14px rgba(79, 216, 255, 0.7);
+}
+
+body #countdownNumber {
+    width: auto;
+    min-width: 1.2em;
+    color: #effcff !important;
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    -webkit-text-fill-color: #effcff !important;
+    font-family: 'Cinzel Decorative', 'Fredoka', sans-serif;
+    font-size: clamp(6rem, 22vw, 14rem);
+    line-height: 0.9;
+    text-shadow: 0 0 14px #4fd8ff, 0 0 48px rgba(91, 108, 255, 0.9), 0 0 100px rgba(180, 107, 255, 0.55);
+    filter: none !important;
+}
+
+body #countdownNumber.popAnim {
+    animation: gojoCountPulse 0.9s cubic-bezier(0.2, 1.35, 0.35, 1) forwards;
+}
+
+@keyframes gojoCountPulse {
+    0% { opacity: 0; transform: scale(0.58) rotate(-8deg); }
+    28% { opacity: 1; transform: scale(1.16) rotate(2deg); }
+    65% { opacity: 1; transform: scale(1) rotate(0deg); }
+    100% { opacity: 0; transform: scale(1.42) rotate(5deg); }
+}
+
+/* Glass-clear surfaces: let the GOJO-Master media remain the dominant visual. */
+body #birthdayCountdown,
+body .countdown-unit,
+body .anime-squad-title,
+body .anime-chip,
+body #messageContent,
+body #endInner,
+body .modal-content,
+body .choice-content,
+body #arcadeContainer,
+body .photo-booth-card,
+body .photo-booth-header,
+body .photo-booth-preview,
+body .photo-booth-controls {
+    background: rgba(7, 11, 32, 0.2) !important;
+    backdrop-filter: none !important;
+    box-shadow: 0 12px 38px rgba(2, 5, 20, 0.18) !important;
+}
+
+body #messageContent,
+body #endInner,
+body .modal-content,
+body .choice-content,
+body .photo-booth-card {
+    border-color: rgba(174, 230, 255, 0.24) !important;
+}
+
+body #typedText,
+body #userMessageInput,
+body .photo-booth-status,
+body .photo-booth-privacy,
+body .profile-photo-wrapper,
+body .gift-gif-container {
+    background: rgba(7, 11, 32, 0.12) !important;
+    backdrop-filter: none !important;
+}
+
+body .modal-overlay,
+body #msgModal,
+body #photoBoothModal {
+    background: rgba(3, 7, 20, 0.12) !important;
+    backdrop-filter: none !important;
 }

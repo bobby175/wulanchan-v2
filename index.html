@@ -7,27 +7,36 @@
             document.getElementById('assetBase').setAttribute('href', './');
         }
     </script>
-    <meta property="og:title" content="Tolong di buka yaaa">
-    <meta property="og:description" content="Ada sesuatu yang spesial buat kamu ✨">
+    <meta name="description" content="Ada sesuatu yang spesial untuk Wulan. Buka episode ulang tahunnya.">
+    <link rel="canonical" href="https://www.wulanchan.biz.id/">
+
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:title" content="Tolong dibuka yaaa ✨">
+    <meta property="og:description" content="Ada sesuatu yang spesial untuk Wulan. Buka episode ulang tahunnya.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.wulanchan.biz.id">
-    <meta property="og:image" content="https://raw.githubusercontent.com/bobby175/my-porto/main/13.png">
-    <meta property="og:image:width" content="400">
-    <meta property="og:image:height" content="400">
+    <meta property="og:url" content="https://www.wulanchan.biz.id/">
+    <meta property="og:image" content="https://www.wulanchan.biz.id/assets/wulancantik.jpg.jpeg?v=2">
+    <meta property="og:image:secure_url" content="https://www.wulanchan.biz.id/assets/wulancantik.jpg.jpeg?v=2">
+    <meta property="og:image:width" content="4032">
+    <meta property="og:image:height" content="3024">
     <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="Foto Wulan dengan latar manga">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Tolong di buka yaaa ">
-    <meta name="twitter:description" content="Ada sesuatu yang spesial buat kamu ✨">
-    <meta name="twitter:image" content="https://raw.githubusercontent.com/bobby175/my-porto/main/13.png">
+    <meta name="twitter:title" content="Tolong dibuka yaaa ✨">
+    <meta name="twitter:description" content="Ada sesuatu yang spesial untuk Wulan. Buka episode ulang tahunnya.">
+    <meta name="twitter:image" content="https://www.wulanchan.biz.id/assets/wulancantik.jpg.jpeg?v=2">
+    <meta name="twitter:image:alt" content="Foto Wulan dengan latar manga">
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#131936">
     <title>Otanjoubi Omedetou Wulan Ayu D.W.</title>
     
-    <link rel="stylesheet" href="style.css?v=4">
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;700&family=Pirata+One&family=Poppins:wght@300;400;500;600;700&family=Shippori+Mincho:wght@700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
     <style>
         #msgModal {
@@ -134,31 +143,75 @@
     <link rel="stylesheet" href="greeting-fit.css?v=4">
     <link rel="stylesheet" href="anime-interactions.css?v=1">
     <link rel="stylesheet" href="ending-fit.css?v=1">
-    <link rel="stylesheet" href="mobile-fit.css?v=2">
-    <link rel="stylesheet" href="photobooth.css?v=22">
+    <link rel="stylesheet" href="mobile-fit.css?v=8">
 </head>
 
 <body>
-    
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor" id="gojoCursor" aria-hidden="true"><div class="cursor__ring"><div class="cursor__iris"></div></div></div>
+
+    <div class="hud hud--top" aria-hidden="true">
+        <div>MODE // <b>SORCERER.SYS</b></div>
+        <div><span class="bl">∞</span> WULAN'S BIRTHDAY</div>
+    </div>
+    <div class="hud hud--bottom" aria-hidden="true">
+        <div>LIMITLESS <b>無下限呪術</b></div>
+        <div>SIX EYES <b class="vi">六眼</b></div>
+    </div>
+
+    <div class="hero__kanji hero__kanji--l" aria-hidden="true">天上天下唯我独尊</div>
+    <div class="hero__kanji hero__kanji--r" aria-hidden="true">六眼 · 無下限</div>
+
+    <div id="gojoMasterBackground" data-state="waiting" aria-hidden="true">
+        <div class="gojo-bg-media">
+            <img id="gojoBgPortrait" class="gojo-bg-image gojo-bg-portrait" src="Gojo-master/img/gojo_portrait.png" alt="">
+            <img id="gojoBgHero" class="gojo-bg-image gojo-bg-hero" src="Gojo-master/img/gojo_unmasked.png" alt="">
+            <video id="gojoBgEye" class="gojo-bg-video" muted playsinline preload="metadata" poster="Gojo-master/eyes_opening_frames/frame_001.png" aria-hidden="true">
+                <source src="Gojo-master/eyes%20opening.mp4" type="video/mp4">
+            </video>
+            <video id="gojoBgDomain" class="gojo-bg-video" muted playsinline preload="metadata" poster="Gojo-master/hand-sign_frames/frame_001.png" aria-hidden="true">
+                <source src="Gojo-master/hand-sign.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div id="gojoGreetingVeil" class="gojo-greeting-veil" aria-hidden="true">
+            <canvas id="gojoGreetingFog" class="gojo-greeting-fog" aria-hidden="true"></canvas>
+            <img class="gojo-greeting-image gojo-greeting-under" src="Gojo-master/img/gojo_unmasked.png" alt="">
+            <img class="gojo-greeting-image gojo-greeting-top" src="Gojo-master/img/gojo_masked.png" alt="">
+            <div class="gojo-greeting-hud gojo-greeting-hud-top"><span>MODE // <b>SORCERER.SYS</b></span><span>∞ WULAN'S BIRTHDAY</span></div>
+            <div class="gojo-greeting-hud gojo-greeting-hud-bottom"><span>LIMITLESS <small>無下限呪術</small></span><span>SIX EYES <small>六眼</small></span></div>
+            <div id="gojoGreetingCursor" class="gojo-greeting-cursor"><span></span></div>
+        </div>
+        <div class="gojo-bg-vignette"></div>
+        <div class="gojo-bg-grid"></div>
+        <span class="gojo-bg-orbit gojo-bg-orbit-one"></span>
+        <span class="gojo-bg-orbit gojo-bg-orbit-two"></span>
+        <div class="gojo-bg-status" aria-hidden="true">
+            <span id="gojoBgStatus">SIX EYES // STANDBY</span>
+            <strong id="gojoBgLabel">CURSED ENERGY: WAITING</strong>
+        </div>
+    </div>
     <audio id="bgm" src="https://bit.ly/4pyMi6i" loop></audio>
 
     <div id="startScreen" aria-modal="true" role="dialog" aria-labelledby="startTitle">
-        <div class="start-kicker">Wulan's Birthday Special Episode</div>
-        <h2 id="startTitle"><span class="dancing-text">Episode</span> Spesial <span class="dancing-text">Untuk</span> <span class="dancing-text">Wulan</span></h2>
+        <div class="start-kicker"><span class="gojo-badge">JJK // DOMAIN EXPANSION</span> WULAN'S BIRTHDAY SPECIAL</div>
+        <h2 id="startTitle" class="gojo-hero-title">
+            <span class="soft">EPISODE SPESIAL UNTUK</span>
+            <span class="fill"><em>WULAN</em></span>
+        </h2>
         
-        <div id="birthdayCountdown">
-            <div class="countdown-title">Hitung Mundur Menuju Hari Istimewa</div>
+        <div id="birthdayCountdown" class="gojo-hud-card">
+            <div class="countdown-title"><span>無下限</span> HITUNG MUNDUR HARI ISTIMEWA <span>六眼</span></div>
             <div class="countdown-display">
                 <div class="countdown-unit"><div id="countdownDays" class="countdown-number">00</div><div class="countdown-label">Hari</div></div>
                 <div class="countdown-unit"><div id="countdownHours" class="countdown-number">00</div><div class="countdown-label">Jam</div></div>
                 <div class="countdown-unit"><div id="countdownMinutes" class="countdown-number">00</div><div class="countdown-label">Menit</div></div>
                 <div class="countdown-unit"><div id="countdownSeconds" class="countdown-number">00</div><div class="countdown-label">Detik</div></div>
             </div>
-            <div id="countdownMessage">Tombol akan aktif saat hari ulang tahun tiba.</div>
+            <div id="countdownMessage">Energiku sedang dihimpun... Tombol akan aktif saat hari ulang tahun tiba.</div>
         </div>
 
         <section class="anime-squad" aria-labelledby="animeSquadTitle">
-            <div class="anime-squad-title" id="animeSquadTitle">Wulan's Anime Squad · klik profilnya ↗</div>
+            <div class="anime-squad-title" id="animeSquadTitle">WULAN'S ANIME SQUAD · KLIK PROFILNYA ↗</div>
             <div class="anime-squad-list">
                 <a class="anime-chip gojo" href="https://jujutsu-kaisen.fandom.com/wiki/Satoru_Gojo" target="_blank" rel="noopener noreferrer" aria-label="Buka profil Satoru Gojo di tab baru">
                     <span class="anime-symbol">∞</span><span class="anime-info"><strong>Satoru Gojo</strong><small>Limitless</small></span>
@@ -176,13 +229,8 @@
                     <span class="anime-symbol">翼</span><span class="anime-info"><strong>Levi Ackerman</strong><small>Humanity's Strongest</small></span>
                 </a>
             </div>
-            <a class="gojo-master-cta" href="/gojo-master/" onclick="if (window.location.protocol === 'file:') this.href = 'Gojo-master/index.html';" aria-label="Buka pengalaman GOJO-Master">
-                <span aria-hidden="true">✦</span>
-                <span><strong>GOJO-Master</strong><small>Masuk ke domain Limitless</small></span>
-                <span class="gojo-master-arrow" aria-hidden="true">→</span>
-            </a>
         </section>
-        <button id="openBtn" disabled>Buka</button>
+        <button id="openBtn" class="gojo-btn-domain"><span>無量空処 · Play</span></button>
     </div>
 
     <div id="messageBox" aria-hidden="true">
@@ -204,13 +252,12 @@
             <h1 id="title" class="neonTitle" role="heading" aria-live="polite">Otanjoubi Omedetou</h1>
             <figure class="gift-gif-container">
                 <img src="gifjjk.gif" alt="Gojo Satoru versi chibi" class="gift-gif no-download" loading="eager">
-                <figcaption>Gojo ikut merayakan!</figcaption>
+                <figcaption>Gojo Satoru · Limitless Special</figcaption>
             </figure>
             <div id="typedText" aria-live="polite"></div>
             <div id="heartWrap"><span class="bigHeart" aria-hidden="true">✦</span></div>
             <div class="btnRow message-actions" style="margin-top:12px;">
-                <button id="giftBtn" class="btn"><span class="gift-icon">🎁</span> Ada Hadiah Disini!</button>
-                <button id="photoBoothBtn" class="btn photo-booth-trigger"><span aria-hidden="true">📸</span> Photo Booth</button>
+                <button id="toEndingBtn" class="btn gojo-btn-domain" style="display:none; padding: 0.7rem 1.6rem;"><span>無限 · Next</span></button>
             </div>
         </div>
     </div>
@@ -220,12 +267,11 @@
             <h2>Yay, kamu sampai di ending! ✨</h2>
             <p class="typing-line"></p><p class="typing-line"></p><p class="typing-line"></p><p class="typing-line"></p><p class="typing-line"></p>
             <p class="typing-line"></p><p class="typing-line"></p><p class="typing-line"></p><p class="typing-line"></p>
-            <p class="hint" style="font-style:italic; opacity:0.6;">Mau klaim hadiah? Paling nyaman buka lewat Chrome di HP. Kalau cuma mau lihat-lihat, laptop juga cakep kok :D</p>
+            <p class="hint" style="font-style:italic; opacity:0.65;">Special Episode created with Gojo Satoru Limitless Theme. Enjoy Wulan's Birthday! 💙</p>
             
             <div class="btnRow" style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: center; margin-top: 1.5rem; width: 100%;">
-                <button id="replayBtn" class="btn" style="min-width: 130px;">🔄 Mainkan Lagi</button>
-                <button id="openMsgBtn" class="btn" style="min-width: 130px; background: linear-gradient(45deg, #a18cd1 0%, #fbc2eb 100%); box-shadow: 0 0 12px rgba(161, 140, 209, 0.5);">📩 Kirim Pesan</button>
-                <button id="giftEndBtn" class="btn" style="min-width: 130px;"><span class="gift-icon">🎁</span> Ambil Gift</button>
+                <button id="replayBtn" class="btn" style="min-width: 140px;">🔄 Mainkan Lagi</button>
+                <button id="openMsgBtn" class="btn" style="min-width: 150px; background: linear-gradient(135deg, var(--indigo) 0%, var(--violet) 100%); box-shadow: 0 0 15px rgba(180, 107, 255, 0.5);">📩 Kirim Pesan</button>
             </div>
         </div>
         <div id="signature">A.M.</div>
@@ -244,198 +290,19 @@
     </div>
     <div id="toast">Pesan terkirim! Terima kasih 💖</div>
 
-    <div id="photoBoothModal" role="dialog" aria-modal="true" aria-labelledby="photoBoothTitle" aria-hidden="true">
-        <div class="photo-booth-card">
-            <header class="photo-booth-header">
-                <div>
-                    <span class="photo-booth-kicker">Wulan's Birthday Special</span>
-                    <h3 id="photoBoothTitle">Anime Photo Booth ✦</h3>
-                </div>
-                <button id="photoBoothClose" class="photo-booth-close" type="button" aria-label="Tutup Photo Booth">×</button>
-            </header>
-
-            <div class="photo-booth-body">
-                <div class="photo-booth-preview">
-                    <div class="photo-booth-stage">
-                        <canvas id="photoBoothCanvas" width="1440" height="2560" aria-label="Pratinjau grid tiga foto dengan panel karakter anime penuh"></canvas>
-                        <div id="photoBoothReviewActions" class="photo-booth-review-actions" aria-label="Hapus foto dari pratinjau">
-                            <button class="photo-booth-remove-photo" type="button" data-photo-index="0" aria-label="Hapus foto pose 1" hidden>×</button>
-                            <button class="photo-booth-remove-photo" type="button" data-photo-index="1" aria-label="Hapus foto pose 2" hidden>×</button>
-                            <button class="photo-booth-remove-photo" type="button" data-photo-index="2" aria-label="Hapus foto pose 3" hidden>×</button>
-                        </div>
-                        <video id="photoBoothVideo" autoplay playsinline muted aria-label="Pratinjau kamera langsung"></video>
-                        <div id="photoBoothCameraTools" class="photo-booth-camera-tools" hidden>
-                            <button id="photoBoothCancelCamera" type="button">Batal</button>
-                            <button id="photoBoothCapture" type="button">📸 Jepret 1/3</button>
-                        </div>
-                        <div id="photoBoothCountdown" class="photo-booth-countdown" aria-live="assertive" hidden>
-                            <strong id="photoBoothCountdownNumber">3</strong>
-                            <span id="photoBoothCountdownLabel">Siapkan pose lucumu!</span>
-                        </div>
-                    </div>
-                    <button id="photoBoothPreviewButton" class="photo-booth-preview-note" type="button">🔍 Preview hasil Photo Booth · klik untuk zoom</button>
-                </div>
-
-                <div class="photo-booth-controls">
-                    <p class="photo-booth-privacy">🔒 Fotonya hanya diproses di perangkatmu, tidak diunggah ke mana pun.</p>
-                    <input id="photoBoothInput" type="file" accept="image/*" capture="user" hidden>
-                    <button id="photoBoothSource" class="photo-booth-source" type="button">📸 Ambil 3 Foto Selfie</button>
-
-                    <fieldset class="photo-booth-group">
-                        <legend>Pilih desain bingkai</legend>
-                        <div class="photo-booth-options frame-options">
-                            <button class="frame-option active" type="button" data-frame="birthday" aria-pressed="true"><span>🎂 Birthday</span></button>
-                            <button class="frame-option" type="button" data-frame="gojo" aria-pressed="false"><span>∞ Gojo</span></button>
-                            <button class="frame-option" type="button" data-frame="giyu" aria-pressed="false"><span>水 Giyu</span></button>
-                            <button class="frame-option" type="button" data-frame="muichiro" aria-pressed="false"><span>霞 Muichiro</span></button>
-                            <button class="frame-option" type="button" data-frame="dazai" aria-pressed="false"><span>人 Dazai</span></button>
-                            <button class="frame-option" type="button" data-frame="levi" aria-pressed="false"><span>翼 Levi</span></button>
-                            <button class="frame-option" type="button" data-frame="sakura" aria-pressed="false"><span>🌸 Sakura</span></button>
-                            <button class="frame-option" type="button" data-frame="neon" aria-pressed="false"><span>✦ Neon Pop</span></button>
-                            <button class="frame-option" type="button" data-frame="galaxy" aria-pressed="false"><span>★ Galaxy</span></button>
-                            <button class="frame-option" type="button" data-frame="candy" aria-pressed="false"><span>♡ Candy</span></button>
-                            <button class="frame-option" type="button" data-frame="comic" aria-pressed="false"><span>BOOM Comic</span></button>
-                            <button class="frame-option" type="button" data-frame="mint" aria-pressed="false"><span>✿ Minty</span></button>
-                        </div>
-                    </fieldset>
-
-                    <fieldset class="photo-booth-group">
-                        <legend>Pilih gaya bingkai</legend>
-                        <div class="photo-booth-options layout-options">
-                            <button class="layout-option" type="button" data-layout="classic" aria-pressed="false"><span>📷 Klasik</span></button>
-                            <button class="layout-option active" type="button" data-layout="grid" aria-pressed="true"><span>✦ Grid anime</span></button>
-                        </div>
-                    </fieldset>
-
-                    <fieldset class="photo-booth-group">
-                        <legend>Tambah stiker anime</legend>
-                        <div class="photo-booth-options sticker-options">
-                            <button class="sticker-option anime-sticker-option active" type="button" data-sticker="gojo" aria-pressed="true" aria-label="Stiker foto karakter Gojo dari Fandom"><img class="character-sticker-image" src="assets/anime-stickers/gojo-fandom.webp" alt="" loading="eager"><small>Gojo</small></button>
-                            <button class="sticker-option anime-sticker-option" type="button" data-sticker="giyu" aria-pressed="false" aria-label="Stiker foto karakter Giyu dari Fandom"><img class="character-sticker-image" src="assets/anime-stickers/giyu-fandom.webp" alt="" loading="eager"><small>Giyu</small></button>
-                            <button class="sticker-option anime-sticker-option active" type="button" data-sticker="muichiro" aria-pressed="true" aria-label="Stiker foto karakter Muichiro dari Fandom"><img class="character-sticker-image" src="assets/anime-stickers/muichiro-fandom.webp" alt="" loading="eager"><small>Mui</small></button>
-                            <button class="sticker-option anime-sticker-option" type="button" data-sticker="dazai" aria-pressed="false" aria-label="Stiker foto karakter Dazai dari Fandom"><img class="character-sticker-image" src="assets/anime-stickers/dazai-fandom.webp" alt="" loading="eager"><small>Dazai</small></button>
-                            <button class="sticker-option anime-sticker-option" type="button" data-sticker="levi" aria-pressed="false" aria-label="Stiker foto karakter Levi dari Fandom"><img class="character-sticker-image" src="assets/anime-stickers/levi-fandom.webp" alt="" loading="eager"><small>Levi</small></button>
-                        </div>
-                    </fieldset>
-
-                    <p id="photoBoothStatus" class="photo-booth-status" aria-live="polite">Ambil tiga pose lucu untuk mengisi strip fotonya!</p>
-
-                    <div class="photo-booth-actions">
-                        <button id="photoBoothReset" type="button">↻ Ulangi</button>
-                        <button id="photoBoothSave" type="button">💾 Simpan Strip</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="photoBoothPreviewZoom" class="photo-booth-preview-zoom" role="dialog" aria-modal="true" aria-labelledby="photoBoothPreviewZoomTitle" aria-hidden="true" hidden>
-        <div class="photo-booth-preview-zoom-card">
-            <button id="photoBoothPreviewZoomClose" class="photo-booth-preview-zoom-close" type="button" aria-label="Tutup preview">×</button>
-            <h3 id="photoBoothPreviewZoomTitle">Preview hasil Photo Booth</h3>
-            <img id="photoBoothPreviewZoomImage" alt="Preview hasil Photo Booth Wulan">
-        </div>
-    </div>
-
     <div id="countdownOverlay" style="display:none">
+        <div class="gojo-loading-header" aria-hidden="true">
+            <strong>GOJO-MASTER</strong>
+            <span>SIX EYES // LOADING</span>
+        </div>
         <div class="countdown-cute" id="countdownCute">Are You Ready?</div>
         <div id="countdownNumber">3</div>
     </div>
-    
-    <div id="giftChoiceModal" class="modal-overlay">
-        <div class="modal-content choice-content">
-            <h3>🎁 Cara Ambil Hadiah</h3>
-            <p>Mau ambil hadiahnya gimana nih?</p>
-            <div class="choice-actions">
-                <button id="btnDirectClaim" class="modal-btn choice-btn direct">
-                    🚀 Ambil Langsung
-                    <span class="btn-subtext">(Tanpa Ribet)</span>
-                </button>
-                <button id="btnPlayGame" class="modal-btn choice-btn game">
-                    🎮 Main Game Dulu
-                    <span class="btn-subtext">(Lebih Seru!)</span>
-                </button>
-            </div>
-            <button id="btnCloseChoice" class="close-text-btn">Batal</button>
-        </div>
-    </div>
-
-    <div id="arcadeContainer" style="display: none;">
-        <button id="btnExitGame" class="exit-game-btn">❌ Keluar</button>
-        
-        <div id="s-intro" class="screen-game">
-            <div class="game-badge">Mini Game Mochi ✦</div>
-            <h1 class="game-title">Misi Pesta<br>Mochi!</h1>
-            <div class="mascot-stage" aria-hidden="true">
-                <span class="mascot-cat">🐱</span>
-                <span class="mascot-cake">🎂</span>
-                <span class="mascot-sparkle one">✨</span>
-                <span class="mascot-sparkle two">💖</span>
-            </div>
-            <p class="game-desc">Mochi butuh bantuan menyiapkan pesta untuk Wulan.<br>Kumpulkan <strong>12 Sparkle</strong> sebelum kuenya kabur!</p>
-            <div class="game-rules" role="list" aria-label="Aturan permainan">
-                <div class="game-rule" role="listitem"><span>🍰</span><strong>+1</strong><small>Camilan</small></div>
-                <div class="game-rule bonus" role="listitem"><span>🐱</span><strong>+3</strong><small>Mochi</small></div>
-                <div class="game-rule danger" role="listitem"><span>🌧️</span><strong>−2</strong><small>Awan bete</small></div>
-            </div>
-            <button class="btn-cute" onclick="window.arcadeGame.startGame()">BANTU MOCHI! 🐾</button>
-        </div>
-
-        <div id="s-game" class="screen-game hidden">
-            <div class="game-topbar">
-                <div class="score-bubble">✨ Sparkle: <span id="gameScore">0</span> / 12</div>
-                <div class="streak-bubble">Combo <span id="gameStreak">0</span>×</div>
-            </div>
-            <div id="gameFeedback" class="game-feedback" aria-live="polite">Mochi siap! 🐾</div>
-            <div class="game-grid" id="gameGrid"></div>
-            <p class="game-hint">Tap camilan dan Mochi secepatnya—jangan sentuh awan bete!</p>
-        </div>
-
-        <div id="s-choose" class="screen-game hidden">
-            <div class="game-badge">Misi Berhasil! ✨</div>
-            <div class="winner-mascot" aria-hidden="true">🐱🏆</div>
-            <h1 class="game-title">Mochi Bangga!</h1>
-            <p class="game-desc">Pestanya siap dan Mochi menemukan empat kotak misterius.<br>Pilih satu yang paling memanggil namamu:</p>
-            <div class="box-container">
-                <button class="mystery-box" aria-label="Pilih kotak hadiah pertama" onclick="window.arcadeGame.openPrize(0)">🎁<small>1</small></button>
-                <button class="mystery-box" aria-label="Pilih kotak hadiah kedua" onclick="window.arcadeGame.openPrize(1)">🎁<small>2</small></button>
-                <button class="mystery-box" aria-label="Pilih kotak hadiah ketiga" onclick="window.arcadeGame.openPrize(2)">🎁<small>3</small></button>
-                <button class="mystery-box" aria-label="Pilih kotak hadiah keempat" onclick="window.arcadeGame.openPrize(3)">🎁<small>4</small></button>
-            </div>
-        </div>
-
-        <div id="s-result" class="screen-game hidden">
-            <div id="capture-area" class="cute-coupon">
-                <div class="coupon-deco-top">🐾 ✨ 🐾</div>
-                <h2 class="coupon-title">KIRIMAN DARI MOCHI!</h2>
-                <p class="coupon-subtitle">Setelah rapat serius dengan para kucing, hadiahnya adalah:</p>
-                <div class="prize-container-decorated">
-                    <span class="deco-icon bounce">🐱</span>
-                    <div id="prize-text" class="prize-text-styled">...</div>
-                    <span class="deco-icon bounce delay">💖</span>
-                </div>
-                <div class="coupon-footer">
-                    <small>🐾 Disetujui oleh Mochi &amp; sah untuk Wulan 🐾</small>
-                    <div class="coupon-deco-bottom">✨ 🎂 ✨</div>
-                </div>
-            </div>
-            <button id="btnGameWa" class="btn-cute btn-wa" onclick="window.arcadeGame.sendWA()">📤 Kirim ke WA</button>
-            <button id="btnGameClaim" class="btn-cute btn-gold" style="display: none;" onclick="window.arcadeGame.claimDirectly()">💰 AMBIL SEKARANG!</button>
-            
-            <button class="game-replay-btn" onclick="window.arcadeGame.resetGame()">Main lagi bareng Mochi ↻</button>
-        </div>
-    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
-    <script src="main.js?v=6"></script>
-
-    <script src="effects.js?v=3"></script>
-    <script src="photobooth.js?v=27"></script>
-    <script src="routes.js?v=2"></script>
-
-    <div id="signatureGlobal">A.M.</div>
+    <script src="main.js?v=26"></script>
+    <script src="effects.js?v=4"></script>
+    <script src="routes.js?v=26"></script>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
@@ -462,8 +329,8 @@
 
         if(openMsgBtn) {
             openMsgBtn.addEventListener('click', () => { msgModal.classList.add('show'); msgInput.focus(); });
-            closeMsgBtn.addEventListener('click', () => { msgModal.classList.remove('show'); });
-            msgModal.addEventListener('click', (e) => { if (e.target === msgModal) msgModal.classList.remove('show'); });
+            closeMsgBtn.addEventListener('click', () => { window.birthdayApp?.closePesan?.(); });
+            msgModal.addEventListener('click', (e) => { if (e.target === msgModal) window.birthdayApp?.closePesan?.(); });
 
             sendMsgBtn.addEventListener('click', () => {
                 const text = msgInput.value.trim();
@@ -476,7 +343,8 @@
                     timestamp: serverTimestamp(),
                     date: new Date().toString()
                 }).then(() => {
-                    msgModal.classList.remove('show'); msgInput.value = ""; showToast();
+                    msgInput.value = ""; showToast();
+                    window.birthdayApp?.closePesan?.();
                 }).catch((error) => {
                     console.error(error); alert("Gagal kirim pesan. Coba lagi.");
                 }).finally(() => {

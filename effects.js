@@ -22,6 +22,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (triggerBtn.disabled) return;
 
         triggerBtn.disabled = true;
+        document.body.classList.add('countdown-loading');
+        window.gojoMaster?.setState('awakening');
 
         if (bgm) {
             try {
@@ -54,6 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             setTimeout(() => {
                 overlay.style.display = 'none';
+                document.body.classList.remove('countdown-loading');
                 triggerBtn.replaceWith(openBtn);
 
                 if (bgm) {

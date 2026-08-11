@@ -1,7 +1,7 @@
 (() => {
     'use strict';
 
-    const ROUTES = new Set(['index', 'ucapan', 'photobooth', 'hadiah', 'game', 'pesan']);
+    const ROUTES = new Set(['index', 'ucapan', 'pesan']);
     const isFileProtocol = window.location.protocol === 'file:';
 
     function getRoute() {
@@ -24,40 +24,29 @@
             return;
         }
 
-        const url = `/${route}/`;
+        const url = route === 'index' ? '/' : `/${route}/`;
         if (window.location.pathname === url) return;
         window.history[replace ? 'replaceState' : 'pushState']({ route }, '', url);
+        showRoute();
     }
 
     function closeOtherViews(route) {
         const messageModal = document.getElementById('msgModal');
-        const giftModal = document.getElementById('giftChoiceModal');
-        const game = document.getElementById('arcadeContainer');
-        const boothModal = document.getElementById('photoBoothModal');
-
         if (route !== 'pesan') messageModal?.classList.remove('show');
-        if (route !== 'hadiah') giftModal?.classList.remove('show');
-        if (route !== 'game' && game) game.style.display = 'none';
-        if (route !== 'photobooth' && boothModal?.classList.contains('show')) window.photoBooth?.close();
     }
 
     function showRoute() {
         const route = getRoute();
         if (route === 'index') {
-            if (document.getElementById('startScreen')?.style.display === 'none') window.location.reload();
+            window.birthdayApp?.resetViews({ showStart: true });
             return;
         }
 
+        window.birthdayApp?.resetViews();
         closeOtherViews(route);
 
         requestAnimationFrame(() => {
             if (route === 'ucapan') window.birthdayApp?.openUcapan();
-            if (route === 'photobooth') {
-                window.birthdayApp?.openUcapan();
-                window.photoBooth?.open();
-            }
-            if (route === 'hadiah') window.birthdayApp?.openHadiah();
-            if (route === 'game') window.birthdayApp?.openGame();
             if (route === 'pesan') window.birthdayApp?.openPesan();
         });
     }
@@ -70,17 +59,16 @@
 
     document.addEventListener('DOMContentLoaded', () => {
         mapButton('openBtn', 'ucapan');
-        mapButton('giftBtn', 'hadiah');
-        mapButton('giftEndBtn', 'hadiah');
-        mapButton('btnPlayGame', 'game');
-        mapButton('btnExitGame', 'hadiah');
         mapButton('openMsgBtn', 'pesan');
-        mapButton('photoBoothBtn', 'photobooth');
         mapButton('replayBtn', 'index');
-        mapButton('photoBoothClose', 'ucapan', { replace: true });
-        mapButton('btnCloseChoice', 'hadiah', { replace: true });
-        mapButton('cancelMsgBtn', 'hadiah', { replace: true });
 
+        // Saat browser melakukan refresh, selalu tampilkan menu awal.
+        // Navigasi klik setelah halaman aktif tetap berjalan normal.
+        const refreshedRoute = getRoute();
+        if (refreshedRoute !== 'index') {
+            const initialUrl = isFileProtocol ? `${window.location.pathname}` : '/';
+            window.history.replaceState({ route: 'index' }, '', initialUrl);
+        }
         showRoute();
         window.addEventListener('popstate', showRoute);
         if (isFileProtocol) window.addEventListener('hashchange', showRoute);

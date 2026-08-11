@@ -7,7 +7,7 @@ const ROOT = path.resolve(__dirname);
 const HOST = '0.0.0.0';
 const PORT = Number(process.env.PORT || process.argv[2] || 8080);
 const PRIVATE_FILES = new Set(['server.js', 'start-server.bat']);
-const APP_ROUTES = new Set(['index', 'ucapan', 'photobooth', 'hadiah', 'game', 'pesan']);
+const APP_ROUTES = new Set(['index', 'ucapan', 'pesan']);
 
 const MIME_TYPES = {
     '.html': 'text/html; charset=utf-8',
