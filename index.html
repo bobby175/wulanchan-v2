@@ -304,22 +304,7 @@
     <script src="effects.js?v=4"></script>
     <script src="routes.js?v=26"></script>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
-        import { getDatabase, ref, push, serverTimestamp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
-        const firebaseConfig = {
-            apiKey: "AIzaSyCWS47KfiuFKe-nISBKa8ctrwDt7jJbSTM",
-            authDomain: "note-ad793.firebaseapp.com",
-            databaseURL: "https://note-ad793-default-rtdb.asia-southeast1.firebasedatabase.app/",
-            projectId: "note-ad793",
-            storageBucket: "note-ad793.firebasestorage.app",
-            messagingSenderId: "932514166408",
-            appId: "1:932514166408:web:74170c0c034963503e7e89"
-        };
-
-        const app = initializeApp(firebaseConfig);
-        const db = getDatabase(app);
-
+    <script>
         const openMsgBtn = document.getElementById('openMsgBtn');
         const msgModal = document.getElementById('msgModal');
         const closeMsgBtn = document.getElementById('cancelMsgBtn');
@@ -338,11 +323,12 @@
                 const originalText = sendMsgBtn.innerText;
                 sendMsgBtn.innerText = "Mengirim..."; sendMsgBtn.disabled = true;
 
-                push(ref(db, 'birthday_messages'), {
-                    message: text,
-                    timestamp: serverTimestamp(),
-                    date: new Date().toString()
-                }).then(() => {
+                fetch('/api/send-message', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text })
+                }).then((response) => {
+                    if (!response.ok) throw new Error('Gagal mengirim pesan');
                     msgInput.value = ""; showToast();
                     window.birthdayApp?.closePesan?.();
                 }).catch((error) => {
