@@ -1230,14 +1230,6 @@ body #messageContent .current-date {
     font-family: 'Space Mono', 'JetBrains Mono', monospace !important;
 }
 
-/* Isi ucapan memakai gaya dekoratif yang lebih dekat dengan lettering anime JJK. */
-body #messageContent #typedText {
-    font-family: 'Pirata One', 'Cinzel Decorative', Georgia, serif !important;
-    font-size: clamp(1.02rem, 1.55vw, 1.24rem) !important;
-    line-height: 1.65 !important;
-    letter-spacing: 0.015em;
-}
-
 body #messageContent #toEndingBtn {
     min-width: 118px;
     padding: 0.68rem 1.45rem !important;
