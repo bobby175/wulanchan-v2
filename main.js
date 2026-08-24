@@ -138,7 +138,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const startScreen = document.getElementById("startScreen");
     const mobileWarning = document.getElementById('mobileWarning');
-    const mobileWarningText = document.getElementById('mobileWarningText');
     const mobileWarningCancel = document.getElementById('mobileWarningCancel');
     const mobileWarningContinue = document.getElementById('mobileWarningContinue');
     const bgm = document.getElementById("bgm");
@@ -343,11 +342,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         mobileWarningCancel?.addEventListener('click', () => {
-            if (mobileWarningText) {
-                mobileWarningText.textContent = 'Halaman belum dibuka. Silakan gunakan laptop atau komputer untuk pengalaman yang lebih nyaman.';
+            // Browser hanya mengizinkan window.close() untuk tab yang dibuka oleh script.
+            try {
+                window.open('', '_self');
+                window.close();
+            } catch (error) {
+                // Gunakan fallback di bawah jika browser menolak penutupan tab.
             }
-            if (mobileWarningCancel) mobileWarningCancel.disabled = true;
-            mobileWarningContinue?.focus();
+
+            window.setTimeout(() => {
+                if (!window.closed) window.location.replace('about:blank');
+            }, 120);
         });
     }
     if (giftBtn) giftBtn.style.display = "none";
