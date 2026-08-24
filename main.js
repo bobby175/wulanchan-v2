@@ -137,6 +137,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const dtInterval = setInterval(updateDateTime, 1000);
 
     const startScreen = document.getElementById("startScreen");
+    const mobileWarning = document.getElementById('mobileWarning');
+    const mobileWarningText = document.getElementById('mobileWarningText');
+    const mobileWarningCancel = document.getElementById('mobileWarningCancel');
+    const mobileWarningContinue = document.getElementById('mobileWarningContinue');
     const bgm = document.getElementById("bgm");
     const messageBox = document.getElementById("messageBox");
     const typedText = document.getElementById("typedText");
@@ -325,6 +329,27 @@ document.addEventListener('DOMContentLoaded', () => {
     startScreen.style.display = "flex";
     messageBox.style.display = "none";
     endScreen.style.display = "none";
+
+    const isMobileDevice = window.matchMedia('(max-width: 768px)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (mobileWarning && isMobileDevice) {
+        mobileWarning.hidden = false;
+        startScreen.setAttribute('aria-hidden', 'true');
+        mobileWarningContinue?.focus();
+
+        mobileWarningContinue?.addEventListener('click', () => {
+            mobileWarning.hidden = true;
+            startScreen.removeAttribute('aria-hidden');
+            openBtn?.focus();
+        });
+
+        mobileWarningCancel?.addEventListener('click', () => {
+            if (mobileWarningText) {
+                mobileWarningText.textContent = 'Halaman belum dibuka. Silakan gunakan laptop atau komputer untuk pengalaman yang lebih nyaman.';
+            }
+            if (mobileWarningCancel) mobileWarningCancel.disabled = true;
+            mobileWarningContinue?.focus();
+        });
+    }
     if (giftBtn) giftBtn.style.display = "none";
     if (photoBoothBtn) photoBoothBtn.style.display = "none";
     typedText.textContent = "";
@@ -608,13 +633,14 @@ Tetap jadi Wulan yang seru, ya. Otanjoubi omedetou! ✨`;
 });
 
 const endTexts = [
-    "Hai, kejutan kecilnya berhasil dibuka 😆",
-    "Makasih ya udah mau buka dan baca semua ini. kayaknya kita uda mulai jarang se shift lagi,",
-    "Jujur,dulu pernah kepikiran pengin lebih akrab,tapi uda terlanjur cangung karena ",
-    "Pas tahu kamu mungkin sudah dekat sama seseorang, aku pilih santai aja dan nggak ganggu. Jadi tenang, nggak perlu canggung kok.",
-    "Yang paling penting sekarang: kamu sehat, bahagia, dan senyumnya makin sering muncul.",
-    "Maaf kalau kejutannya sederhana. Foto Wulan aku ambil dari Instagram—semoga izin dadakannya diterima ya :v",
-    "Sekali lagi, happy birthday! Semoga tahun ini jadi salah satu episode terbaikmu ✨"
+    "Hai, Apa kabar Wulan? Semoga lagi sangat bahagia yaaa ",
+    "Thanks ya udah mau buka dan baca ini",
+    "Oh iya soal pesan ini aku dulu bukan berniat untuk mengajak pacaran kok",
+    "dulu cuma kepikiran gimana ya biar bisa temenenan ",
+    "Aku kyak ngerasa malu bgt wkwkw yang kemaren, jarang ngobrol malah bilang gitu ahahah",
+    "oh iya ini bikinnya cuma buat belajar aja kok",
+    "masih mungkin kah bisa temenan lagi?, apa mungkin uda ada pacar ya sekarang? wkwkw",
+    "sudah sangat lama tidak mendengar kabar wulan wkwk",
 ];
 
 let endTypingRun = 0;
@@ -658,6 +684,18 @@ function typeEndScreen(){
             if(i >= text.length){
                 clearInterval(timer); el.classList.remove("typing-cursor");
                 endTypingTimers = endTypingTimers.filter((activeTimer) => activeTimer !== timer);
+                if (text.includes('soal pesan ini')) {
+                    const word = 'pesan';
+                    const wordIndex = text.indexOf(word);
+                    const replyLink = document.createElement('a');
+                    replyLink.href = 'https://bobby175.github.io/pesan/';
+                    replyLink.target = '_blank';
+                    replyLink.rel = 'noopener noreferrer';
+                    replyLink.textContent = word;
+                    replyLink.style.cssText = 'color:#b9e7ff; font-weight:700; text-decoration:underline; text-underline-offset:3px;';
+                    el.textContent = text.slice(0, wordIndex);
+                    el.append(replyLink, document.createTextNode(text.slice(wordIndex + word.length)));
+                }
                 idx++;
                 const nextTimer = setTimeout(typeLine, 510);
                 endTypingTimers.push(nextTimer);

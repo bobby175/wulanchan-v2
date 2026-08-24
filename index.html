@@ -12,7 +12,7 @@
 
     <meta property="og:locale" content="id_ID">
     <meta property="og:title" content="EPISODE 2 · Wulan Chan ✨">
-    <meta property="og:description" content="New episode with special theme for Wulan's birthday.">
+    <meta property="og:description" content="New episode special for Wulan's birthday.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.wulanchan.biz.id/">
     <meta property="og:image" content="https://www.wulanchan.biz.id/assets/share-thumbnail.jpg?v=1">
@@ -20,13 +20,13 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:alt" content="New episode with special theme for Wulan's birthday.">
+    <meta property="og:image:alt" content="New episode special theme for Wulan's birthday.">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="EPISODE 2 · Wulan Chan ✨">
-    <meta name="twitter:description" content="New episode with special theme for Wulan's birthday.">
+    <meta name="twitter:description" content="New episode special for Wulan's birthday.">
     <meta name="twitter:image" content="https://www.wulanchan.biz.id/assets/share-thumbnail.jpg?v=1">
-    <meta name="twitter:image:alt" content="New episode with special theme for Wulan's birthday.">
+    <meta name="twitter:image:alt" content="New episode special for Wulan's birthday.">
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -143,7 +143,7 @@
     <link rel="stylesheet" href="greeting-fit.css?v=4">
     <link rel="stylesheet" href="anime-interactions.css?v=1">
     <link rel="stylesheet" href="ending-fit.css?v=1">
-    <link rel="stylesheet" href="mobile-fit.css?v=10">
+    <link rel="stylesheet" href="mobile-fit.css?v=12">
 </head>
 
 <body>
@@ -191,6 +191,18 @@
         </div>
     </div>
     <audio id="bgm" src="https://bit.ly/4pyMi6i" loop></audio>
+
+    <div id="mobileWarning" hidden role="dialog" aria-modal="true" aria-labelledby="mobileWarningTitle" aria-describedby="mobileWarningText">
+        <div class="mobile-warning-card">
+            <div class="mobile-warning-kicker">DESKTOP EXPERIENCE // NOTICE</div>
+            <h2 id="mobileWarningTitle">Web ini dirancang untuk desktop</h2>
+            <p id="mobileWarningText">Tampilan dan animasinya akan lebih maksimal jika dibuka melalui laptop atau komputer. Apakah kamu yakin tetap ingin membukanya di handphone?</p>
+            <div class="mobile-warning-actions">
+                <button id="mobileWarningCancel" type="button">Batal</button>
+                <button id="mobileWarningContinue" type="button">Ya, tetap buka</button>
+            </div>
+        </div>
+    </div>
 
     <div id="startScreen" aria-modal="true" role="dialog" aria-labelledby="startTitle">
         <div class="start-kicker"><span class="gojo-badge">JJK // DOMAIN EXPANSION</span> EPISODE 2 · WULAN'S BIRTHDAY</div>
@@ -264,14 +276,14 @@
 
     <div id="endScreen" role="dialog" aria-modal="true">
         <div id="endInner">
-            <h2>Yay, kamu sampai di ending! ✨</h2>
+            <h2>The Last episode</h2>
             <p class="typing-line"></p><p class="typing-line"></p><p class="typing-line"></p><p class="typing-line"></p><p class="typing-line"></p>
             <p class="typing-line"></p><p class="typing-line"></p><p class="typing-line"></p><p class="typing-line"></p>
-            <p class="hint" style="font-style:italic; opacity:0.65;">Special Episode created with Gojo Satoru Limitless Theme. Enjoy Wulan's Birthday! 💙</p>
+            <p class="hint" style="font-style:italic; opacity:0.65;">Special Episode created with Gojo Satoru </p>
             
             <div class="btnRow" style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: center; margin-top: 1.5rem; width: 100%;">
-                <button id="replayBtn" class="btn" style="min-width: 140px;">🔄 Mainkan Lagi</button>
-                <button id="openMsgBtn" class="btn" style="min-width: 150px; background: linear-gradient(135deg, var(--indigo) 0%, var(--violet) 100%); box-shadow: 0 0 15px rgba(180, 107, 255, 0.5);">📩 Kirim Pesan</button>
+                <button id="replayBtn" class="btn" style="min-width: 140px;">🔄 Play Again</button>
+                <button id="openMsgBtn" class="btn" style="min-width: 150px; background: linear-gradient(135deg, var(--indigo) 0%, var(--violet) 100%); box-shadow: 0 0 15px rgba(180, 107, 255, 0.5);">📩Send Message</button>
             </div>
         </div>
         <div id="signature">A.M.</div>
@@ -279,28 +291,28 @@
 
     <div id="msgModal" role="dialog" aria-modal="true" aria-labelledby="messageModalTitle">
         <div class="modal-content">
-            <h3 id="messageModalTitle">💌 Kirim Pesan Rahasia</h3>
-            <label class="sr-only" for="userMessageInput">Pesan anonim</label>
-            <textarea id="userMessageInput" placeholder="Tulis pesan anonymous di sini..."></textarea>
+            <h3 id="messageModalTitle">Send a Message</h3>
+            <label class="sr-only" for="userMessageInput">Message</label>
+            <textarea id="userMessageInput" placeholder="Type your message here..."></textarea>
             <div class="modal-actions">
-                <button id="cancelMsgBtn" class="modal-btn">Batal</button>
-                <button id="sendMsgBtn" class="modal-btn">Kirim ✨</button>
+                <button id="cancelMsgBtn" class="modal-btn">Cancel</button>
+                <button id="sendMsgBtn" class="modal-btn">Send</button>
             </div>
         </div>
     </div>
-    <div id="toast">Pesan terkirim! Terima kasih 💖</div>
+    <div id="toast">Message sent! Thank you</div>
 
     <div id="countdownOverlay" style="display:none">
         <div class="gojo-loading-header" aria-hidden="true">
             <strong>GOJO-MASTER</strong>
             <span>SIX EYES // LOADING</span>
         </div>
-        <div class="countdown-cute" id="countdownCute">Are You Ready?</div>
+        <div class="countdown-cute" id="countdownCute">Wait</div>
         <div id="countdownNumber">3</div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <script src="main.js?v=26"></script>
+    <script src="main.js?v=28"></script>
     <script src="effects.js?v=4"></script>
     <script src="routes.js?v=26"></script>
 
@@ -319,7 +331,7 @@
 
             sendMsgBtn.addEventListener('click', () => {
                 const text = msgInput.value.trim();
-                if (!text) { alert("Tulis pesannya dulu dong 🥺"); return; }
+                if (!text) { alert("Please type your message first 🥺"); return; }
                 const originalText = sendMsgBtn.innerText;
                 sendMsgBtn.innerText = "Mengirim..."; sendMsgBtn.disabled = true;
 
